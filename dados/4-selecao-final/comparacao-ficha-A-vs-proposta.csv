@@ -1,0 +1,95 @@
+﻿id,campo,fichaA,proposta
+lib-003,rq1_origem_atividades,geração de código,geração de código; manutenção e correção
+lib-005,rq4_atividades_gdt,identificação; monitoramento; prevenção,identificação; prevenção; priorização
+lib-011,rq2_identificacao,ambas,proxy
+lib-011,rq4_status,prática observada em uso,prática existente avaliada
+lib-011,rq4_atividades_gdt,medição; prevenção,monitoramento; prevenção
+lib-012,rq2_identificacao,proxy,ambas
+lib-012,rq4_atividades_gdt,identificação; prevenção,identificação; pagamento; prevenção
+lib-013,rq2_identificacao,proxy,ambas
+lib-013,rq4_status,prática observada em uso,prática existente avaliada
+lib-013,rq4_atividades_gdt,pagamento,identificação; pagamento; prevenção
+lib-013,rq4_papel_ia,IA como ferramenta da prática,prática sobre a dívida gerada por IA
+lib-022,rq4_status,prática observada em uso,prática existente avaliada
+lib-022,rq4_atividades_gdt,pagamento,identificação; pagamento
+lib-024,rq4_status,só recomendada,
+lib-024,rq4_atividades_gdt,pagamento; prevenção,
+lib-024,rq4_papel_ia,prática sobre a dívida gerada por IA,
+lib-027,rq1_origem_atividades,geração de código,geração de código; revisão de código
+lib-027,rq4_status,,só recomendada
+lib-027,rq4_atividades_gdt,,identificação; monitoramento
+lib-027,rq4_papel_ia,,prática sobre a dívida gerada por IA
+lib-029,rq1_origem_atividades,geração de código,arquitetura e design; geração de código
+lib-030,rq1_origem_atividades,arquitetura e design; geração de código; manutenção e correção; revisão de código,arquitetura e design; geração de código; manutenção e correção
+lib-030,rq4_atividades_gdt,identificação; pagamento; prevenção,identificação; prevenção
+lib-031,rq2_identificacao,ambas,proxy
+lib-031,rq4_status,prática existente avaliada,proposta e avaliada
+lib-031,rq4_atividades_gdt,medição; pagamento; priorização,medição; prevenção; priorização
+lib-031,rq4_papel_ia,IA como ferramenta da prática,ambos
+lib-032,rq4_status,só recomendada,
+lib-032,rq4_atividades_gdt,identificação; prevenção,
+lib-032,rq4_papel_ia,prática sobre a dívida gerada por IA,
+lib-033,rq4_atividades_gdt,comunicação; prevenção,comunicação; prevenção; representação e documentação
+lib-036,rq1_origem_atividades,geração de código,geração de código; manutenção e correção
+lib-036,rq4_status,prática observada em uso,só recomendada
+lib-036,rq4_atividades_gdt,identificação; pagamento; prevenção,prevenção
+lib-036,rq5_avaliacao,levantamento sem avaliação de efeito,
+lib-037,rq4_status,proposta e avaliada,prática existente avaliada
+lib-038,rq4_atividades_gdt,comunicação; identificação; representação e documentação,comunicação; representação e documentação
+lib-040,rq1_origem_atividades,geração de código; testes,arquitetura e design; geração de código; testes
+lib-040,rq2_identificacao,proxy,ambas
+lib-040,rq4_atividades_gdt,identificação; monitoramento; pagamento; prevenção,identificação; monitoramento; prevenção
+lib-043,rq4_status,prática observada em uso,
+lib-043,rq4_atividades_gdt,pagamento; prevenção,
+lib-043,rq4_papel_ia,ambos,
+lib-043,rq5_avaliacao,mineração de repositórios,
+lib-058,rq4_status,só recomendada,
+lib-058,rq4_atividades_gdt,pagamento; prevenção,
+lib-058,rq4_papel_ia,prática sobre a dívida gerada por IA,
+lib-061,rq5_avaliacao,experimento ou benchmark automatizado,mineração de repositórios
+lib-063,rq1_origem_atividades,documentação; geração de código,documentação; geração de código; testes
+lib-063,rq4_status,prática observada em uso,só recomendada
+lib-063,rq4_atividades_gdt,identificação; pagamento; prevenção,comunicação; prevenção; representação e documentação
+lib-063,rq5_avaliacao,levantamento sem avaliação de efeito,
+lib-072,rq1_origem_atividades,,arquitetura e design; geração de código
+lib-075,rq4_atividades_gdt,identificação; medição; pagamento,identificação; medição
+lib-086,rq2_identificacao,proxy,não se aplica
+lib-086,rq4_papel_ia,IA como ferramenta da prática,ambos
+lib-101,rq1_origem_atividades,,manutenção e correção
+lib-101,rq4_status,só recomendada,
+lib-101,rq4_atividades_gdt,prevenção,
+lib-101,rq4_papel_ia,prática sobre a dívida gerada por IA,
+lib-102,rq2_identificacao,proxy,não se aplica
+lib-102,rq4_atividades_gdt,identificação; pagamento,pagamento
+lib-108,rq4_atividades_gdt,prevenção,identificação; prevenção
+lib-112,rq1_origem_atividades,geração de código; manutenção e correção,geração de código
+lib-119,rq4_atividades_gdt,prevenção,identificação; prevenção
+lib-120,rq4_status,prática observada em uso,proposta e avaliada
+lib-120,rq4_atividades_gdt,identificação; monitoramento; prevenção,identificação; monitoramento; prevenção; representação e documentação
+lib-121,rq4_atividades_gdt,identificação; pagamento,identificação
+lib-125,rq1_origem_atividades,documentação; geração de código; testes,geração de código; requisitos; testes
+lib-125,rq4_status,prática observada em uso,só recomendada
+lib-125,rq4_atividades_gdt,pagamento; representação e documentação,identificação; prevenção; representação e documentação
+lib-125,rq4_papel_ia,ambos,prática sobre a dívida gerada por IA
+lib-125,rq5_avaliacao,levantamento sem avaliação de efeito,
+lib-126,rq4_atividades_gdt,identificação; monitoramento; pagamento,medição; pagamento
+lib-127,rq1_origem_atividades,geração de código; manutenção e correção,arquitetura e design; geração de código
+lib-127,rq2_identificacao,ambas,proxy
+lib-130,rq1_origem_atividades,,manutenção e correção
+lib-130,rq2_identificacao,não se aplica,ambas
+lib-130,rq4_atividades_gdt,pagamento; prevenção; representação e documentação,identificação; prevenção; representação e documentação
+lib-132,rq1_origem_atividades,,geração de código; manutenção e correção
+lib-132,rq4_status,só recomendada,
+lib-132,rq4_atividades_gdt,monitoramento; prevenção,
+lib-132,rq4_papel_ia,prática sobre a dívida gerada por IA,
+lib-135,rq4_status,proposta e avaliada,prática existente avaliada
+lib-148,rq1_origem_atividades,,testes
+lib-148,rq4_status,prática existente avaliada,só recomendada
+lib-148,rq5_avaliacao,estudo observacional,
+lib-152,rq4_status,só recomendada,prática observada em uso
+lib-152,rq4_atividades_gdt,identificação; prevenção,monitoramento; prevenção
+lib-152,rq5_avaliacao,survey ou percepção,survey ou métodos mistos
+lib-163,rq4_atividades_gdt,identificação; monitoramento; pagamento; prevenção; representação e documentação,identificação; monitoramento; prevenção; representação e documentação
+lib-180,rq4_atividades_gdt,pagamento; prevenção,prevenção
+lib-181,rq2_identificacao,ferramenta,proxy
+lib-181,rq4_atividades_gdt,identificação; pagamento,pagamento

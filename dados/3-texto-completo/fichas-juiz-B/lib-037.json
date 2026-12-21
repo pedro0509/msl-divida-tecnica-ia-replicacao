@@ -1,0 +1,10 @@
+{
+  "id": "lib-037",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "This study evaluates how Gemini2.5-Pro performs in detecting and refactoring five common test smells using one-, two-, and four-agent workflows across 200 JUnit 5 tests.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico avaliando fluxos multiagentes com LLMs na detecção e refatoração de test smells em 200 testes JUnit 5 e survey com 50 desenvolvedores."
+}

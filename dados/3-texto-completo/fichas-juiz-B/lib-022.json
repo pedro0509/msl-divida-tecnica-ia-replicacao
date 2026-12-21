@@ -1,0 +1,10 @@
+{
+  "id": "lib-022",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "quantitative evaluation of code quality metrics shows that agentic refactoring yields small but statistically significant improvements in structural metrics, particularly for medium-level changes, reducing class size and complexity.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico em larga escala sobre refatoração por agentes de IA (AIDev), analisando prevalência, tipos, propósitos e impacto em métricas estruturais e smells."
+}

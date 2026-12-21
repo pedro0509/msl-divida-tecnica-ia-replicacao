@@ -1,0 +1,10 @@
+{
+  "id": "lib-015",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "we found that while the thoroughness of code review did not change for participants, they spent more time fixating on LLMlabelled code, indicating that the label itself influences attention. Practitioners also adapted their review strategy for LLM-labelled code",
+  "secao_evidencia": "Abstract",
+  "motivo": "Experimento com eye-tracking e 32 praticantes sobre como rótulos de código LLM e prompts afetam revisão de código, atenção a defeitos e verificação."
+}

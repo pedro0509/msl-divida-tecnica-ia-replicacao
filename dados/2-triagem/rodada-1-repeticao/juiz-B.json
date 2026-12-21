@@ -1,0 +1,1458 @@
+[
+  {
+    "id": "lib-001",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Não envolve inteligência artificial generativa no desenvolvimento de software."
+  },
+  {
+    "id": "lib-002",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Aborda agentes de codificação e analogia com dívida técnica, com foco principal em aprendizado e atrofia de habilidades."
+  },
+  {
+    "id": "lib-003",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa dívida técnica auto-admitida (SATD) gerada por agentes de codificação baseados em LLMs."
+  },
+  {
+    "id": "lib-004",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre dívida técnica tradicional, sem envolver inteligência artificial generativa."
+  },
+  {
+    "id": "lib-005",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga revisão de código automatizada com LLMs para gerenciar o volume e a segurança do código gerado por IA."
+  },
+  {
+    "id": "lib-006",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão sobre dívida técnica e ferramentas de mitigação no desenvolvimento de software assistido por LLMs."
+  },
+  {
+    "id": "lib-007",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga eficácia da revisão de código e aceitação de erros em sugestões de código geradas por IA."
+  },
+  {
+    "id": "lib-008",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia o impacto de explicabilidade na confiança e adoção de revisões de código automatizadas por LLMs."
+  },
+  {
+    "id": "lib-009",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe benchmark para avaliar LLMs na geração de comentários de revisão de código em pull requests."
+  },
+  {
+    "id": "lib-010",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Foco exclusivo em ensino de programação e tutoria socrática com IA, sem relação com qualidade ou dívida técnica."
+  },
+  {
+    "id": "lib-011",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia como configurações versionadas para agentes reduzem dívida técnica, complexidade e alertas de análise estática."
+  },
+  {
+    "id": "lib-012",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia a qualidade e manutenibilidade do código gerado por IA através da detecção de code smells e métricas."
+  },
+  {
+    "id": "lib-013",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Estuda a qualidade, code smells de manutenibilidade e segurança em códigos de build gerados por agentes de IA."
+  },
+  {
+    "id": "lib-014",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Foco exclusivo em percepções de instrutores e adaptação pedagógica no ensino introdutório de programação com IA."
+  },
+  {
+    "id": "lib-015",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o comportamento de desenvolvedores na revisão de código gerado por LLMs utilizando rastreamento ocular."
+  },
+  {
+    "id": "lib-016",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "incerto",
+    "criterio_B": "incerto",
+    "motivo": "Estudo longitudinal com foco em DevOps e governança, mencionando incertezas da codificação com IA de forma secundária."
+  },
+  {
+    "id": "lib-017",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "IA generativa aplicada à educação e mapeamento de competências curriculares, fora do desenvolvimento de software."
+  },
+  {
+    "id": "lib-018",
+    "decisao": "excluir",
+    "codigo": "E3",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Artigo de opinião em revista sem estudo empírico, tratando de formação e carreira de desenvolvedores juniores."
+  },
+  {
+    "id": "lib-019",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Visão geral e agenda de pesquisa sobre IA no ciclo de vida de software, abordando confiabilidade e segurança genericamente."
+  },
+  {
+    "id": "lib-020",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Estudo sobre vibe coding na educação; menciona qualidade desigual do código e práticas de engenharia de forma secundária."
+  },
+  {
+    "id": "lib-021",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia o impacto da refatoração automatizada com GPT-4o na qualidade, legibilidade e redução de code smells."
+  },
+  {
+    "id": "lib-022",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Estudo empírico sobre refatorações realizadas por agentes de IA e seu impacto na qualidade e manutenibilidade do código."
+  },
+  {
+    "id": "lib-023",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "sim",
+    "motivo": "Estudo sobre evolução da limpeza de código em projetos open-source tradicionais; menção à IA apenas contextual."
+  },
+  {
+    "id": "lib-024",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avaliação multidimensional de qualidade (corretude, confiabilidade, manutenibilidade, complexidade e smells) em código de LLMs."
+  },
+  {
+    "id": "lib-025",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe benchmark para avaliar código gerado por LLMs considerando corretude funcional, eficiência de execução e manutenibilidade."
+  },
+  {
+    "id": "lib-026",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe governança para mitigar dívida técnica, vulnerabilidades de segurança e problemas de manutenibilidade no vibe coding."
+  },
+  {
+    "id": "lib-027",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o impacto de pull requests gerados por agentes de IA na complexidade, segurança e qualidade do código."
+  },
+  {
+    "id": "lib-028",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Foco principal em experiência do desenvolvedor e fluxo design-to-code, avaliando acurácia de implementação de forma secundária."
+  },
+  {
+    "id": "lib-029",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe prática com documentos arquiteturais para melhorar conformidade arquitetural, corretude e modularidade em código de LLMs."
+  },
+  {
+    "id": "lib-030",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa falhas de código de IA em desenvolvimento de sistemas e práticas de mitigação como revisão e testes."
+  },
+  {
+    "id": "lib-031",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga métricas de qualidade de código e manutenibilidade para orientar refatorações seguras com modelos de linguagem."
+  },
+  {
+    "id": "lib-032",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa via SonarQube problemas de qualidade e code smells introduzidos em pull requests de agentes de IA."
+  },
+  {
+    "id": "lib-033",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Examina práticas de revisão de código e diretrizes de governança em pull requests gerados com assistência de IA."
+  },
+  {
+    "id": "lib-034",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre comportamento e emoções de desenvolvedores interagindo com IA, sem focar em qualidade ou dívida técnica."
+  },
+  {
+    "id": "lib-035",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga causas de rejeição em pull requests de IA, como problemas de implementação e testes inadequados na revisão."
+  },
+  {
+    "id": "lib-036",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa como desenvolvedores revisam, refatoram e verificam via CI pull requests gerados por agentes de codificação."
+  },
+  {
+    "id": "lib-037",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia o uso de LLMs agentes na detecção e refatoração de test smells em testes JUnit."
+  },
+  {
+    "id": "lib-038",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Examina práticas e diretrizes de auto-declaração de código gerado por IA para revisão e controle de qualidade."
+  },
+  {
+    "id": "lib-039",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Estudo os motivos de aceite e rejeição de pull requests de agentes de IA a partir de interações de revisão."
+  },
+  {
+    "id": "lib-040",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe framework com portões de qualidade, arquitetura e análise estática para orquestrar agentes mantendo a qualidade do código."
+  },
+  {
+    "id": "lib-041",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre agência, crescimento profissional e mentoria no uso de IA, sem relação com qualidade ou dívida técnica."
+  },
+  {
+    "id": "lib-042",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Investiga a adoção e produtividade de ferramentas de IA generativa na indústria alemã, sem foco em qualidade ou dívida."
+  },
+  {
+    "id": "lib-043",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia qualidade, manutenibilidade e segurança de pull requests de refatoração de agentes de IA usando análise estática."
+  },
+  {
+    "id": "lib-044",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Estudo causal mostrando que a adoção do Cursor aumenta a complexidade de código e avisos de análise estática."
+  },
+  {
+    "id": "lib-045",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe ferramenta para analisar e otimizar a eficiência energética de código frontend gerado por assistentes de IA."
+  },
+  {
+    "id": "lib-046",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Arquitetura multiagente com validação contínua de segurança para prevenir e corrigir vulnerabilidades em código de IA."
+  },
+  {
+    "id": "lib-047",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo de cibersegurança focado em detecção de malware gerado por IA, fora do escopo de engenharia de software."
+  },
+  {
+    "id": "lib-048",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga vulnerabilidades de segurança (CWEs) em código de LLMs e sua correção guiada por análise estática."
+  },
+  {
+    "id": "lib-049",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Foco exclusivo em produtividade e padrões de uso com Copilot e GPT-3, sem menção a qualidade ou dívida."
+  },
+  {
+    "id": "lib-050",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Investiga confiança em sugestões de IA, abordando corretude e compreensibilidade como fatores secundários da decisão."
+  },
+  {
+    "id": "lib-051",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avaliação empírica da geração de aplicações web completas por IDEs agentes, analisando ocorrência de erros e maturidade arquitetural."
+  },
+  {
+    "id": "lib-052",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo social sobre legitimidade percebida e participação em hackathons de vibe coding, sem relação com qualidade ou dívida."
+  },
+  {
+    "id": "lib-053",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Caracteriza falhas de segurança operacional em agentes de codificação e propõe salvaguardas para o ciclo de desenvolvimento."
+  },
+  {
+    "id": "lib-054",
+    "decisao": "excluir",
+    "codigo": "E3",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Artigo de revista para profissionais desmistificando mitos sobre IA generativa, sem apresentar metodologia ou estudo empírico."
+  },
+  {
+    "id": "lib-055",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Artigo de visão em periódico sobre o futuro da engenharia com IA, abordando testes e qualidade de forma abrangente."
+  },
+  {
+    "id": "lib-056",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Roadmap abrangente sobre processos e produtos de software com IA generativa, tratando qualidade e evolução de forma secundária."
+  },
+  {
+    "id": "lib-057",
+    "decisao": "excluir",
+    "codigo": "E3",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Relatório de evento sobre competição e sessão de pôsteres na conferência ISEC 2026."
+  },
+  {
+    "id": "lib-058",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Compara pull requests humano-agente com humanos quanto à extensão de testes e qualidade medida por test smells."
+  },
+  {
+    "id": "lib-059",
+    "decisao": "excluir",
+    "codigo": "E3",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Relatório de sessão de pôsteres de conferência, não apresentando um estudo científico."
+  },
+  {
+    "id": "lib-060",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Usa LLMs para código RAPID e introduz validador estrutural para garantir corretude e conformidade a padrões."
+  },
+  {
+    "id": "lib-061",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe modelo para predizer métodos desnecessários em código gerado por IA, auxiliando a revisão de pull requests."
+  },
+  {
+    "id": "lib-062",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Defende a modularidade como princípio essencial para melhorar a manutenibilidade e reduzir a complexidade do código de LLMs."
+  },
+  {
+    "id": "lib-063",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Estudo empírico de pull requests com Claude Code abordando refatoração, testes, documentação e revisões humanas."
+  },
+  {
+    "id": "lib-064",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Revisão sistemática sobre adoção de LLMs por desenvolvedores novatos, abordando tarefas e desafios de desenvolvimento secundariamente."
+  },
+  {
+    "id": "lib-065",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Levantamento focado em aprimorar modelos de LLM para geração de código em linguagens de baixo recurso e DSLs."
+  },
+  {
+    "id": "lib-066",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Análise de sentimento e discurso cultural sobre vibe coding no Hacker News, sem relação com qualidade ou dívida técnica."
+  },
+  {
+    "id": "lib-067",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre métricas de segurança na cadeia de suprimentos; LLM foi usado apenas como ferramenta de busca."
+  },
+  {
+    "id": "lib-068",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Short paper de posicionamento e agenda sobre reuso generativo de software e práticas sistemáticas, sem estudo empírico formal."
+  },
+  {
+    "id": "lib-069",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo empírico sobre fatores de adoção de ferramentas de IA generativa em engenharia de software baseado no TAM."
+  },
+  {
+    "id": "lib-070",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o uso de especificações e modularidade como prática de ES para melhorar a qualidade do código de LLMs."
+  },
+  {
+    "id": "lib-071",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Compara plataformas low-code e assistentes de IA quanto à eficiência e previsibilidade, sem foco em qualidade ou dívida técnica."
+  },
+  {
+    "id": "lib-072",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe fluxo baseado em especificações e contratos arquiteturais para prevenir degradação arquitetural no desenvolvimento com IA."
+  },
+  {
+    "id": "lib-073",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Ferramenta para análise colaborativa de dados em notebooks por analistas de dados, fora do desenvolvimento de software."
+  },
+  {
+    "id": "lib-074",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Roadmap abrangente sobre modelos de fundação na engenharia de software para sistemas ciberfísicos, abordando testes secundariamente."
+  },
+  {
+    "id": "lib-075",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe sistema baseado no Microsoft Copilot integrado à análise estática para avaliação de qualidade e correção de defeitos."
+  },
+  {
+    "id": "lib-076",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Mapeia tarefas e padrões de interação de desenvolvedores com ChatGPT, abordando manutenção e otimização como tarefas secundárias."
+  },
+  {
+    "id": "lib-077",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe ferramenta no IDE para ramificação e poda de código gerado por IA, visando garantir corretude e manutenibilidade."
+  },
+  {
+    "id": "lib-078",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Relato de experiência com vibe coding para novatos, mencionando falhas lógicas e depuração como desafios secundários."
+  },
+  {
+    "id": "lib-079",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo educacional sobre desempenho de estudantes e impacto do ChatGPT nas notas e na aprendizagem de programação."
+  },
+  {
+    "id": "lib-080",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão e pesquisa de especialistas sobre confiabilidade de LLMs em ES e o impacto da confiança na segurança do software."
+  },
+  {
+    "id": "lib-081",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre demonstração e avaliação de competência em entrevistas de codificação com assistentes de IA, sem foco em qualidade."
+  },
+  {
+    "id": "lib-082",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Estudo cognitivo sobre depuração e resolução de problemas, sem envolver inteligência artificial generativa."
+  },
+  {
+    "id": "lib-083",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão abrangente de 291 benchmarks para avaliação de LLMs em engenharia, manutenção, testes e qualidade de software."
+  },
+  {
+    "id": "lib-084",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Estudo sobre adoção e colaboração com IA que aborda percepções de segurança e responsabilidade como aspecto secundário."
+  },
+  {
+    "id": "lib-085",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia legibilidade e convenções de código gerado pelo ChatGPT comparado a humanos utilizando análise estática com SonarQube."
+  },
+  {
+    "id": "lib-086",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe técnica dirigida por testes para compilar requisitos em sistemas executáveis por agentes, garantindo arquitetura manutenível e rastreabilidade."
+  },
+  {
+    "id": "lib-087",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa pull requests de agentes de IA focados em eficiência energética e seu impacto na manutenibilidade do código."
+  },
+  {
+    "id": "lib-088",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Relato de experiência educacional integrando ferramentas de IA no currículo de ES, mencionando testes e depuração de passagem."
+  },
+  {
+    "id": "lib-089",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Estudo sobre colaboração em equipes usando vibe coding, mencionando não confiabilidade do código e revisão como aspectos secundários."
+  },
+  {
+    "id": "lib-090",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia o impacto de avisos e diretrizes de segurança no comportamento de desenvolvedores diante de código inseguro de IA."
+  },
+  {
+    "id": "lib-091",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Revisão sistemática ampla sobre LLMs em engenharia de software; aborda tarefas de qualidade e testes apenas secundariamente."
+  },
+  {
+    "id": "lib-092",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo empírico focado exclusivamente em métricas e percepções de produtividade do desenvolvedor com assistentes de IA."
+  },
+  {
+    "id": "lib-093",
+    "decisao": "talvez",
+    "codigo": "T2",
+    "criterio_A": "incerto",
+    "criterio_B": "incerto",
+    "motivo": "Resumo insuficiente de uma frase em coluna da CACM, não permitindo verificar a metodologia ou resultados."
+  },
+  {
+    "id": "lib-094",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Framework para mensurar contribuições de desenvolvedores em repositórios, sem envolver IA generativa no desenvolvimento de software."
+  },
+  {
+    "id": "lib-095",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "incerto",
+    "criterio_B": "nao",
+    "motivo": "Avalia detectores de conteúdo gerado por IA para identificar código de alunos na educação, fora da garantia de qualidade."
+  },
+  {
+    "id": "lib-096",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre governança digital e inclusão de pessoas com deficiência em ambiente hospitalar, sem IA generativa."
+  },
+  {
+    "id": "lib-097",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o papel dos princípios de ES para assegurar confiabilidade, manutenibilidade e sustentabilidade no desenvolvimento com IA."
+  },
+  {
+    "id": "lib-098",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Visão histórica e prospectiva sobre IA na engenharia de software, abordando evolução e metodologias de forma secundária."
+  },
+  {
+    "id": "lib-099",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Foco exclusivo em engenharia de prompts para ensino e aprendizagem de engenharia de software com LLMs."
+  },
+  {
+    "id": "lib-100",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Relatório educacional sobre integração pedagógica de IA generativa em cursos avançados de computação e engenharia de software."
+  },
+  {
+    "id": "lib-101",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa a participação de agentes de IA na colaboração de issues e sua associação com a redução de defeitos introduzidos."
+  },
+  {
+    "id": "lib-102",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Usa LLMs combinados com análise estática e geração de casos de teste para automatizar mudanças corretas de código."
+  },
+  {
+    "id": "lib-103",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Foco em engenharia de sistemas que incorporam LLMs (GenAIware) e DSL de prompts, e não em software com IA."
+  },
+  {
+    "id": "lib-104",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Metodologia pedagógica em projetos de conclusão que propõe protocolo de contexto para mitigar erros de sintaxe com IA."
+  },
+  {
+    "id": "lib-105",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre desafios de desenvolvedores na criação de aplicações baseadas em LLM (APIs e plugins), objeto sendo IA."
+  },
+  {
+    "id": "lib-106",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre padrões de interação, produtividade e desafios de usabilidade de estudantes com assistentes de IA na educação."
+  },
+  {
+    "id": "lib-107",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Meta-estudo sobre intenções de mudanças em código e evolução de software, sem relação com inteligência artificial generativa."
+  },
+  {
+    "id": "lib-108",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga como código comentado defeituoso induz assistentes de IA (Copilot, Cursor) a ampliarem defeitos no código gerado."
+  },
+  {
+    "id": "lib-109",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Usa geração automatizada de testes e restrições formais para validar e corrigir expressões regulares geradas por LLMs."
+  },
+  {
+    "id": "lib-110",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "incerto",
+    "criterio_B": "nao",
+    "motivo": "Propõe classificador baseado em aprendizado contrastivo para detectar código gerado por ChatGPT vs humano, sem foco em qualidade."
+  },
+  {
+    "id": "lib-111",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Avalia a capacidade de geração de 11 modelos de LLM em benchmark de classes, sendo os modelos o objeto."
+  },
+  {
+    "id": "lib-112",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia problemas de qualidade e vulnerabilidades de segurança (CWEs) em trechos de código Python gerados pelo ChatGPT."
+  },
+  {
+    "id": "lib-113",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Usa LLM para inspecionar alertas de análise estática em código tradicional, não gerado por IA."
+  },
+  {
+    "id": "lib-114",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga técnicas de prompting (como RCI) como prática para mitigar vulnerabilidades em código gerado por LLMs."
+  },
+  {
+    "id": "lib-115",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga a sustentabilidade e eficiência energética (código verde) do código gerado por ChatGPT, BARD e Copilot."
+  },
+  {
+    "id": "lib-116",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo de IHC sobre agentes proativos de programação, focando em interrupções no fluxo e experiência do usuário."
+  },
+  {
+    "id": "lib-117",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Artigo sobre pedagogia e reformulação do ensino introdutório de programação após o ChatGPT, sem relação com qualidade."
+  },
+  {
+    "id": "lib-118",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia o impacto de Copilot e Codex na qualidade do código, analisando taxas de defeito, manutenibilidade e segurança."
+  },
+  {
+    "id": "lib-119",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Compara estratégias de prompting avaliando a qualidade estrutural, segurança (CodeQL, ZAP) e manutenibilidade do código gerado."
+  },
+  {
+    "id": "lib-120",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa impacto de código de IA na manutenibilidade e propõe revisão humana e portões de CI/CD para qualidade."
+  },
+  {
+    "id": "lib-121",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o uso de LLMs para detecção de code smells e garantia de qualidade com supervisão humana."
+  },
+  {
+    "id": "lib-122",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Propõe métrica de proficiência para compreensão de código, sugerindo aplicação secundária em revisão de código com IA."
+  },
+  {
+    "id": "lib-123",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Plataforma colaborativa com IA integrando refatoração inteligente e revisão automatizada de código para manutenibilidade."
+  },
+  {
+    "id": "lib-124",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão sobre vibe coding analisando negligência de práticas de garantia da qualidade, testes e problemas de manutenibilidade."
+  },
+  {
+    "id": "lib-125",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa dívida técnica auto-admitida (SATD) induzida por IA generativa em comentários de código no GitHub."
+  },
+  {
+    "id": "lib-126",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe ferramenta de refatoração validada com LLMs para remediação automatizada de dívida técnica e melhoria de código."
+  },
+  {
+    "id": "lib-127",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe governança arquitetural por contratos para prevenir acúmulo de dívida técnica e degradação em código de IA."
+  },
+  {
+    "id": "lib-128",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Apresentação de plataforma de fintech para poupança comunitária, sem foco em qualidade de ES ou dívida técnica."
+  },
+  {
+    "id": "lib-129",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Apresenta conjunto de dados de pull requests para treinar e avaliar modelos de IA, sem foco em qualidade."
+  },
+  {
+    "id": "lib-130",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe framework de governança com análise de impacto para gerenciar dívida técnica e integridade arquitetural com LLMs."
+  },
+  {
+    "id": "lib-131",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Framework de recomendações de ferramentas e práticas de IA generativa, mencionando qualidade de código de forma secundária."
+  },
+  {
+    "id": "lib-132",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Experimento controlado avaliando os efeitos posteriores de assistentes de IA na manutenibilidade e evolução do código."
+  },
+  {
+    "id": "lib-133",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe pipeline com LLMs para aprimorar a qualidade e utilidade de comentários de revisão de código automatizada."
+  },
+  {
+    "id": "lib-134",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga ajuste fino de LLMs para gerar código mais manutenível e reduzir dívida técnica e complexidade."
+  },
+  {
+    "id": "lib-135",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia estratégias baseadas nas diretrizes de Fowler para guiar LLMs em 61 tipos de refatoração para qualidade."
+  },
+  {
+    "id": "lib-136",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Caracteriza empiricamente maturidade em engenharia de software (testes, automação, documentação) no desenvolvimento científico com IA."
+  },
+  {
+    "id": "lib-137",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Artigo de posicionamento que propõe reavaliar métricas e governança para garantia da qualidade no desenvolvimento assistido por IA."
+  },
+  {
+    "id": "lib-138",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa a integração e revisão de código do ChatGPT em pull requests, destacando adaptação humana e corretude."
+  },
+  {
+    "id": "lib-139",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão sistemática sobre IA em IDEs, sintetizando estudos sobre qualidade (corretude, manutenibilidade, segurança) e auditoria de código gerado."
+  },
+  {
+    "id": "lib-140",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão sistemática sobre vulnerabilidades de segurança e confiabilidade em código de IA e práticas de governança e auditoria."
+  },
+  {
+    "id": "lib-141",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "sim",
+    "motivo": "Usa aprendizado de máquina clássico e estático para detectar code smells no Android, sem IA generativa."
+  },
+  {
+    "id": "lib-142",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Compara aprendizado em contexto e ajuste fino de LLMs na detecção automatizada de code smells para manutenibilidade."
+  },
+  {
+    "id": "lib-143",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa via CodeQL vulnerabilidades de segurança (CWEs) em código gerado por ferramentas de IA no GitHub."
+  },
+  {
+    "id": "lib-144",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "incerto",
+    "criterio_B": "nao",
+    "motivo": "Foco no teste e detecção de vazamento de dados em sistemas de modelos de IA médica (SE4ML)."
+  },
+  {
+    "id": "lib-145",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão sobre vulnerabilidades de segurança em código gerado por LLMs e estratégias e ferramentas para mitigação."
+  },
+  {
+    "id": "lib-146",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Estudo sobre impacto do tom do prompt no comportamento de modelos de IA, abordando corretude de código secundariamente."
+  },
+  {
+    "id": "lib-147",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o uso do GitHub Copilot para gerar e otimizar código verde energeticamente eficiente sem perder qualidade."
+  },
+  {
+    "id": "lib-148",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o uso do ChatGPT na engenharia de testes unitários, avaliando estratégias, escore de mutação e test smells."
+  },
+  {
+    "id": "lib-149",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Estudo de teste de robustez e ataques adversariais aos próprios modelos de LLM para código (SE4AI)."
+  },
+  {
+    "id": "lib-150",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o impacto, benefícios e riscos de geradores de código por IA no ciclo de testes ágeis de software."
+  },
+  {
+    "id": "lib-151",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre modelo de aceitação e intenção de uso contínuo de assistentes de IA, sem foco em qualidade."
+  },
+  {
+    "id": "lib-152",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Estudo empírico sobre o uso de LLMs em verificação, validação, geração de casos de teste e governança na indústria."
+  },
+  {
+    "id": "lib-153",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga o paradoxo produtividade-qualidade e práticas de verificação em múltiplas camadas e segurança na adoção de LLMs."
+  },
+  {
+    "id": "lib-154",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Revisão sobre o uso de LLMs na educação e aprendizagem de programação, sem relação com qualidade de software ou dívida."
+  },
+  {
+    "id": "lib-155",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo educacional sobre integridade acadêmica e impacto de ChatGPT e Copilot na aprendizagem de programação orientada a projetos."
+  },
+  {
+    "id": "lib-156",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Propõe arquitetura de modelos de linguagem para geração de código avaliada por BLEU (engenharia de modelos de IA)."
+  },
+  {
+    "id": "lib-157",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Discussão de desafios e direções de pesquisa para desenvolvimento de software HPC produtivo e confiável com IA."
+  },
+  {
+    "id": "lib-158",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe modelo híbrido para mitigar riscos de cibersegurança e qualidade em geração automática de código por IA generativa."
+  },
+  {
+    "id": "lib-159",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "sim",
+    "motivo": "Estudo comportamental sobre desenvolvedores que omitem práticas de qualidade e testes, sem envolver inteligência artificial generativa."
+  },
+  {
+    "id": "lib-160",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Revisão sobre pontos fortes e fracos da IA em engenharia de software, focando em confiabilidade, segurança e sustentabilidade."
+  },
+  {
+    "id": "lib-161",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Taxonomia e visão sobre integração de IA e engenharia dirigida por modelos, abordando qualidade de software conceitualmente."
+  },
+  {
+    "id": "lib-162",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Retrospectiva de vinte anos sobre classificação de requisitos não-funcionais, abordando técnicas com LLMs e agenda para IA."
+  },
+  {
+    "id": "lib-163",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe arquitetura para IDEs com IA incorporando rastreabilidade e ciclos de validação configuráveis para garantir confiabilidade."
+  },
+  {
+    "id": "lib-164",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Analisa regressões de desempenho em código gerado por LLMs, identificando causas-raiz e práticas de prompting para otimização."
+  },
+  {
+    "id": "lib-165",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "incerto",
+    "criterio_B": "nao",
+    "motivo": "Diretrizes metodológicas para condução e relato de pesquisas científicas empíricas envolvendo LLMs na engenharia de software."
+  },
+  {
+    "id": "lib-166",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Tutor inteligente para educação que usa raciocínio excludente na otimização de código, focando no ensino com qualidade secundária."
+  },
+  {
+    "id": "lib-167",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Propõe ecossistema multiagente (CrewAI) para otimização de estrutura de código, detecção de gargalos de desempenho e documentação."
+  },
+  {
+    "id": "lib-168",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Ferramenta no IDE para automação segura de tarefas de fluxo de desenvolvimento, sem foco em qualidade de código."
+  },
+  {
+    "id": "lib-169",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre soluções de IA para apoio à tomada de decisão gerencial em empresas de software, sem IA generativa."
+  },
+  {
+    "id": "lib-170",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Avalia a qualidade semântica de diagramas UML gerados em colaboração com LLMs sob abordagens iterativa e dirigida por planos."
+  },
+  {
+    "id": "lib-171",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "incerto",
+    "criterio_B": "nao",
+    "motivo": "Geração de código para ciência de dados (limpeza de dados, EDA e modelos de ML), fora do desenvolvimento de software."
+  },
+  {
+    "id": "lib-172",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "sim",
+    "motivo": "Estudo sobre predição de defeitos baseada em fatores cognitivos humanos; menção a código gerado por LLMs apenas hipotética."
+  },
+  {
+    "id": "lib-173",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Mede o impacto geral da IA generativa no desenvolvimento e inovação, incluindo qualidade de código como aspecto secundário."
+  },
+  {
+    "id": "lib-174",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Avalia acurácia de estratégias de prompting em benchmarks de geração de código (HumanEval, LiveCodeBench) sem focar em qualidade de ES."
+  },
+  {
+    "id": "lib-175",
+    "decisao": "excluir",
+    "codigo": "E5",
+    "criterio_A": "sim",
+    "criterio_B": "nao",
+    "motivo": "Estudo sobre desempenho estudantil e colaboração ágil em disciplina universitária, observando uso limitado de LLMs sem foco em qualidade."
+  },
+  {
+    "id": "lib-176",
+    "decisao": "excluir",
+    "codigo": "E2",
+    "criterio_A": "incerto",
+    "criterio_B": "nao",
+    "motivo": "Ensaio filosófico sobre epistemologia de erros em código de IA na revista Philosophy & Technology, fora de ES."
+  },
+  {
+    "id": "lib-177",
+    "decisao": "excluir",
+    "codigo": "E1",
+    "criterio_A": "nao",
+    "criterio_B": "nao",
+    "motivo": "Otimização e autotuning de compiladores tradicionais para cache de CPU, sem envolver IA generativa."
+  },
+  {
+    "id": "lib-178",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Usa LLMs para automatizar testes de acessibilidade web (WCAG), aprimorando a garantia de qualidade de software."
+  },
+  {
+    "id": "lib-179",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Estudo de ensino de programação com chatbot, relacionando prompts de teste e depuração à qualidade e diretrizes."
+  },
+  {
+    "id": "lib-180",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Utiliza LLMs para geração autônoma de casos de teste em programas C visando alta cobertura e confiabilidade."
+  },
+  {
+    "id": "lib-181",
+    "decisao": "incluir",
+    "codigo": "I",
+    "criterio_A": "sim",
+    "criterio_B": "sim",
+    "motivo": "Investiga a presença de code smells em código gerado pelo Copilot e sua correção automatizada via Copilot Chat."
+  },
+  {
+    "id": "lib-182",
+    "decisao": "excluir",
+    "codigo": "E3",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Proposta de tese (doctoral symposium) sem metodologia detalhada nem resultados apresentados."
+  }
+]

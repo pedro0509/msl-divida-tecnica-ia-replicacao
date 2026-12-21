@@ -1,0 +1,10 @@
+{
+  "id": "lib-008",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "We conducted a within-subjects user study with 34 participants from diverse programming backgrounds, comparing three experimental LLM-based automated code review systems with varying levels of XAI support",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo com 34 participantes avaliando revisão de código automatizada por LLM com diferentes níveis de explicabilidade (XAI) e razões ligadas à manutenibilidade."
+}

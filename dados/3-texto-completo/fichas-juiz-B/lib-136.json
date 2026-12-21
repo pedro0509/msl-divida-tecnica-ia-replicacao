@@ -1,0 +1,10 @@
+{
+  "id": "lib-136",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Vibe Coding demonstrates high AI integration combined with weak engineering organization. The table shows minimal testing, limited automation, and reduced community and process signals despite strong AI-assisted implementation.",
+  "secao_evidencia": "5.5 RQ2: Relationship between AI, engineering maturity, and FAIR alignment",
+  "motivo": "Estudo empírico em 1.510 repositórios analisando uso de IA generativa e indicadores de qualidade/manutenibilidade como testes, documentação e CI/CD."
+}

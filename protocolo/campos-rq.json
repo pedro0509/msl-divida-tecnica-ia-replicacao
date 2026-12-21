@@ -1,0 +1,760 @@
+{
+ "_sobre": "Campos das RQs v2 (questoes-de-pesquisa.md, 01/12/2026), classificados a partir da extração e do texto completo. Proposta para revisão da pessoa. rq4_* fica vazio quando o estudo não tem categoria de prática. Acrescentados em 01/12 (reavaliação da taxonomia): rq1_origem_atividades e rq1_motivo (atividades em que a IA está associada ao SURGIMENTO de DT; vazio = o estudo não trata a IA como origem), rq4_status (proposta e avaliada | prática existente avaliada | prática observada em uso | só recomendada) e rq5_avaliacao (como a prática foi avaliada; só para quem responde à RQ4).",
+ "estudos": {
+  "lib-003": {
+   "rq2_identificacao": "explícita",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "manutenção e correção"
+   ],
+   "rq1_motivo": "Agentes introduzem e autodeclaram dívida (SATD) ao gerar código; 34 tópicos, com requisitos, código e design à frente.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-005": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "priorização"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "uso em produção ou piloto industrial"
+  },
+  "lib-007": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "revisão de código"
+   ],
+   "rq1_motivo": "Revisores aceitam mais sugestões de revisão incorretas em código complexo, o que introduz defeitos (proveniência IA só como rótulo).",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-008": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento com participantes"
+  },
+  "lib-009": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-011": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "monitoramento"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Após a adoção de agentes, repositórios sem configuração de IA têm ~2× o aumento de complexidade cognitiva e 1,7× o de avisos estáticos.",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "mineração de repositórios"
+  },
+  "lib-012": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "pagamento"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Código gerado por IA tem mais Long Parameter List, aninhamento profundo, complexidade ciclomática e LOC que o humano.",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-013": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "pagamento"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "build e CI"
+   ],
+   "rq1_motivo": "PRs de agentes introduzem 364 smells em arquivos de build (wildcards, falta de tratamento de erro, dependências obsoletas).",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "mineração de repositórios"
+  },
+  "lib-015": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "representação e documentação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-021": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "pagamento"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-022": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação",
+    "pagamento"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "mineração de repositórios"
+  },
+  "lib-024": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Sugestões de cinco ferramentas têm code smells onipresentes (1,27–1,46 por sugestão) e outliers de complexidade.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-025": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Código gerado por LLMs é correto, mas tem smells frequentes (bumpy road, complex method) e manutenibilidade independente da corretude.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-027": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação",
+    "monitoramento"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "revisão de código"
+   ],
+   "rq1_motivo": "PRs de agentes integrados sem revisão aumentam complexidade (36,9%) e problemas de qualidade (30,6%).",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-029": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "arquitetura e design"
+   ],
+   "rq1_motivo": "Sem documento arquitetural nem plano, o código gerado tem mais não conformidade arquitetural e acoplamento.",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "estudo de caso"
+  },
+  "lib-031": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "medição",
+    "priorização"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-032": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "manutenção e correção"
+   ],
+   "rq1_motivo": "PRs de correção de bugs feitos por agentes introduzem code smells e dívida estimada pelo SonarQube depois do merge.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-033": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "representação e documentação",
+    "comunicação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática observada em uso",
+   "rq5_avaliacao": "levantamento sem avaliação de efeito"
+  },
+  "lib-035": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "testes",
+    "documentação"
+   ],
+   "rq1_motivo": "PRs de IA são mais rejeitados por implementação incompleta, testes inadequados, documentação e qualidade de código.",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-036": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "manutenção e correção"
+   ],
+   "rq1_motivo": "PRs de agentes são aceitos sem modificação em 74%; quando há revisão, os comentários miram evolvabilidade e os ajustes são refatorações.",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-037": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação",
+    "pagamento"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-039": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-040": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "monitoramento"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "testes",
+    "arquitetura e design"
+   ],
+   "rq1_motivo": "No desenvolvimento orientado por agentes surgiram testes tautológicos, correções em cascata e deriva arquitetural.",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "estudo de caso"
+  },
+  "lib-043": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "refatoração"
+   ],
+   "rq1_motivo": "Refatorações feitas por agentes introduzem novas issues de Pylint (24%) e Bandit (4,7%), e 73,5% desses PRs são integrados.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-044": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "monitoramento",
+    "pagamento"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "A adoção do Cursor traz ganho de velocidade passageiro e aumento persistente de avisos estáticos (+30%) e complexidade (+41%).",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-058": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "testes"
+   ],
+   "rq1_motivo": "PRs com agentes quase dobram a razão teste/código, com risco de inchaço da suíte; diferença em test smells é desprezível.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-061": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação",
+    "priorização"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Agentes geram métodos desnecessários que os revisores depois removem (9,9% dos métodos em PRs revisados).",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "mineração de repositórios"
+  },
+  "lib-063": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "representação e documentação",
+    "comunicação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "documentação",
+    "testes"
+   ],
+   "rq1_motivo": "Revisões de PRs do Claude Code corrigem bugs (47,7%), documentação (29%), refatoração (27,1%) e estilo (23,4%).",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-072": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "representação e documentação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "arquitetura e design"
+   ],
+   "rq1_motivo": "Sem especificações e contratos, o desenvolvimento com IA leva a deriva arquitetural e refatoração tardia custosa.",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "estudo de caso"
+  },
+  "lib-075": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação",
+    "medição"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-085": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Snippets do ChatGPT têm issues de legibilidade (SonarQube), embora menos que os do Stack Overflow, e às vezes APIs desatualizadas.",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-086": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "representação e documentação"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-102": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [
+    "pagamento"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-108": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Código comentado defeituoso no contexto eleva em até 58% a geração de código defeituoso pelos assistentes.",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-112": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "76% dos snippets gerados e 85% dos modificados pelo ChatGPT têm problemas de qualidade; 10 CWEs encontrados.",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-113": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação",
+    "priorização"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-118": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Discute riscos de vulnerabilidades e a necessidade de supervisão do código gerado (dados sem origem informada).",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-119": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Cada estratégia de prompting gera perfis diferentes de duplicação, issues SonarQube e alertas CodeQL.",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-120": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "monitoramento",
+    "representação e documentação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Repositórios com código de IA têm maior densidade de issues, 90–93% code smells e menor legibilidade (números possivelmente da literatura).",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "survey ou métodos mistos"
+  },
+  "lib-121": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento com participantes"
+  },
+  "lib-125": {
+   "rq2_identificacao": "explícita",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "representação e documentação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "testes",
+    "requisitos"
+   ],
+   "rq1_motivo": "Comentários SATD ligados a LLMs revelam dívida de design, requisitos e testes; a IA aparece como fonte (27%) e catalisadora (42%).",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-126": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [
+    "medição",
+    "pagamento"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "uso em produção ou piloto industrial"
+  },
+  "lib-127": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "arquitetura e design"
+   ],
+   "rq1_motivo": "Sem governança, agentes produziram implementações parciais, violações de camadas e aumento da complexidade máxima (4 → 13).",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-130": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "representação e documentação"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [
+    "manutenção e correção"
+   ],
+   "rq1_motivo": "Manutenção com LLM sem governança (baselines AutoGPT/irrestrito) tem pior desempenho; dívida e deriva aparecem só no enquadramento.",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-132": {
+   "rq2_identificacao": "ambas",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "manutenção e correção"
+   ],
+   "rq1_motivo": "Investiga se código co-desenvolvido com IA é mais difícil de evoluir; não encontra diferença significativa no CodeHealth nem no tempo.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-133": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [
+    "comunicação"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-135": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "pagamento"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-142": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-144": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "identificação"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-148": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [
+    "testes"
+   ],
+   "rq1_motivo": "Suítes de teste criadas por estudantes com chat de IA apresentam 7 tipos de test smells, sem diferença entre estratégias.",
+   "rq4_status": "só recomendada",
+   "rq5_avaliacao": ""
+  },
+  "lib-152": {
+   "rq2_identificacao": "não se aplica",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "monitoramento"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "prática observada em uso",
+   "rq5_avaliacao": "survey ou métodos mistos"
+  },
+  "lib-180": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção"
+   ],
+   "rq4_papel_ia": "IA como ferramenta da prática",
+   "rq1_origem_atividades": [],
+   "rq1_motivo": "",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-181": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "pagamento"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Código Python gerado pelo Copilot tem 8 de 10 tipos de smell, em ~14,8% dos arquivos.",
+   "rq4_status": "prática existente avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-030": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [
+    "geração de código",
+    "manutenção e correção",
+    "arquitetura e design"
+   ],
+   "rq1_motivo": "Praticantes relatam código plausível mas errado, problemas de manutenibilidade e complexidade e designs sugeridos pela IA que acrescentam dívida; depuração tem mais falhas que sucessos.",
+   "rq4_status": "prática observada em uso",
+   "rq5_avaliacao": "levantamento sem avaliação de efeito"
+  },
+  "lib-038": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "representação e documentação",
+    "comunicação"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Comentários de autodeclaração registram que o código da IA precisa de refinamento, testes ou limpeza (legibilidade, manutenibilidade, tratamento de erros).",
+   "rq4_status": "prática observada em uso",
+   "rq5_avaliacao": "survey ou métodos mistos"
+  },
+  "lib-070": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção"
+   ],
+   "rq4_papel_ia": "prática sobre a dívida gerada por IA",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Código gerado a partir de especificações vagas ou fragmentadas exige muito mais correções e remoção de redundância (432 linhas modificadas com linguagem natural contra 54 com pseudocódigo fino).",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  },
+  "lib-101": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [],
+   "rq4_papel_ia": "",
+   "rq1_origem_atividades": [
+    "manutenção e correção"
+   ],
+   "rq1_motivo": "Relaciona a participação de agentes na resolução de issues à introdução de bugs novos em 83 repositórios; a associação é negativa (menos bugs), dependente do contexto do projeto.",
+   "rq4_status": "",
+   "rq5_avaliacao": ""
+  },
+  "lib-163": {
+   "rq2_identificacao": "proxy",
+   "rq4_atividades_gdt": [
+    "prevenção",
+    "identificação",
+    "representação e documentação",
+    "monitoramento"
+   ],
+   "rq4_papel_ia": "ambos",
+   "rq1_origem_atividades": [
+    "geração de código"
+   ],
+   "rq1_motivo": "Sem contexto e sem ciclos de validação, as classes completadas pelo LLM frequentemente não compilam ou falham nos testes JUnit.",
+   "rq4_status": "proposta e avaliada",
+   "rq5_avaliacao": "experimento ou benchmark automatizado"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lib-013",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "We identified 364 maintainability- and security-related build smells across varying severity levels, indicating that AI-generated build code can introduce quality issues—such as lack of error handling, and hardcoded paths or URLs—while also, in some cases, removing existing smells through refactorings",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico sobre code smells e refatorações em código de build gerado por agentes de IA no dataset AIDev."
+}

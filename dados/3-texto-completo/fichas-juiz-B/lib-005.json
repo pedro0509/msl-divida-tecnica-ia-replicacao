@@ -1,0 +1,10 @@
+{
+  "id": "lib-005",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "we deployed RADAR (Risk Aware Diff Auto Review), a multi-stage funnel that classifies each diff by authorship and source type, applies eligibility gates, static heuristics, a machine-learned Diff Risk Score, LLMbased Automated Code Review, and deterministic validation",
+  "secao_evidencia": "Abstract",
+  "motivo": "Avalia em produção o pipeline RADAR com revisão automatizada por LLM e governança de risco para mudanças geradas por IA e humanos."
+}

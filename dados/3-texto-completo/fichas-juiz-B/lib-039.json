@@ -1,0 +1,10 @@
+{
+  "id": "lib-039",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "We found that rejection outcomes substantially overstate agent error: only 35.7% of rejected PRs reflected clear agentic failures, while 31.2% were driven by workflow constraints and 33.1% lacked observable decision rationale. Among merged PRs, 15.4% required explicit reviewer involvement",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico sobre revisão de código e intervenções humanas (loops de feedback, commits corretivos, falhas de testes/CI) em PRs gerados por agentes de IA."
+}

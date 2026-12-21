@@ -1,0 +1,10 @@
+{
+  "id": "lib-163",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Finally, trustworthiness is enabled by the external provision of quality-assurance (QA) tasks (e.g., syntax checking, speculative compilation, static analysis, testing), which are iteratively applied on the output of the assistants.",
+  "secao_evidencia": "1 Introduction",
+  "motivo": "Propõe e avalia a arquitetura Caret para AI-IDEs com loops de validação (compilação e testes JUnit), rastreabilidade e tarefas de refatoração e documentação."
+}

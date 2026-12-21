@@ -1,0 +1,10 @@
+{
+  "id": "lib-030",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "The dominant mitigation is leaning on testing and CI (mentioned in 22.1% of records), followed by human review and verification (18.2%), rejecting, reverting, or fixing the output (8.5%), manual implementation or independent research (4.3%), and prompt refinement (4.0%).",
+  "secao_evidencia": "3.3 RQ3: What practices do developers adopt to address these challenges?",
+  "motivo": "Estudo empírico sobre uso de IA em sistemas, identificando dívida técnica, manutenibilidade e práticas de mitigação como testes, CI e revisão humana."
+}

@@ -1,0 +1,4 @@
+﻿id,decisao,codigo,motivo,tentativas,data
+lib-123,excluir,TI,texto completo indisponível,"Scopus (só indexa, sem PDF); sem DOI; OpenAlex por título sem resultado; editora da ACT 2025 não identificada",17/11/2026
+lib-134,excluir,TI,texto completo indisponível,"Springer Link via UTFPR/CAFe (capítulo LNCS sem acesso); OpenAlex: closed, sem cópia em repositório",17/11/2026
+lib-167,excluir,TI,texto completo indisponível,"Springer Link via UTFPR/CAFe (capítulo sem acesso); OpenAlex: closed, sem cópia em repositório",17/11/2026

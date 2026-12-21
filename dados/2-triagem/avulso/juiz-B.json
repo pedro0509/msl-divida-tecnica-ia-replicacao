@@ -1,0 +1,10 @@
+[
+  {
+    "id": "lib-183",
+    "decisao": "talvez",
+    "codigo": "T1",
+    "criterio_A": "sim",
+    "criterio_B": "incerto",
+    "motivo": "Benchmark acadêmico avalia LLMs em Java OOP com testes JUnit e aderência a OOP; qualidade/design aparece como foco secundário."
+  }
+]

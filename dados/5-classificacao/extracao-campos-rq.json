@@ -1,0 +1,3452 @@
+[
+ {
+  "id": "lib-003",
+  "titulo_curto": "SATD gerada por agentes de código",
+  "objetivo": "Caracterizar prevalência, qualidade, resolução e tipos de SATD introduzida por agentes de código de IA em comparação com SATD humana.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "Cursor",
+   "Devin",
+   "Claude"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "documentação",
+   "manutenção e correção"
+  ],
+  "rq2_tipos_divida": [
+   "SATD (autodeclarada)",
+   "requisitos",
+   "design",
+   "código",
+   "testes",
+   "documentação",
+   "build",
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "segurança",
+   "desempenho"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Mineração do AIDev-pop com extração de comentários SATD por palavras-chave, métricas de qualidade textual (com LLM Qwen2.5 validado manualmente), rastreamento longitudinal de correções e análise temática indutiva.",
+  "rq5_metricas": [
+   "prevalência de SATD por commit/arquivo/comentário",
+   "Flesch Reading Ease",
+   "Gunning-Fog Index",
+   "especificidade técnica",
+   "nível de qualidade do comentário (CQL)",
+   "tempo de resolução",
+   "arquivos alterados",
+   "LOC adicionadas/removidas",
+   "Mann-Whitney U, Cliff's delta, Kruskal-Wallis"
+  ],
+  "rq5_dados": "AIDev-pop (856 repositórios); 34k commits e 84k comentários de agentes vs 46k commits e 124k comentários humanos; 820 SATD de agentes (525 após filtragem) e 1.991 humanas; 478 SATD rastreadas.",
+  "resultado_principal": "SATD é menos prevalente em agentes (≈2,6% dos commits) que em humanos (4,25%), mas um pouco mais técnica (TS, efeito pequeno δ=0,16); só 2–4% traz orientação acionável. A taxonomia tem 34 tópicos em 10 categorias, dominadas por dívida de requisitos (27%), código (17,3%) e design (15,6%), com novas categorias como infraestrutura/pipeline e cobertura de prompt.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra agentes introduzindo e documentando dívida durante a geração de código e corrigindo SATD em commits posteriores.",
+   "RQ2": "Fornece taxonomia de SATD gerada por agentes, com predomínio de dívida de requisitos, código e design e novas categorias (infraestrutura/pipeline, dependências, compatibilidade).",
+   "RQ3": "Avalia legibilidade e acionabilidade dos comentários de dívida e discute impacto na manutenção.",
+   "RQ4": "",
+   "RQ5": "Usa mineração de repositórios com métricas de legibilidade/qualidade de comentários e de esforço de correção, com testes não paramétricos."
+  },
+  "codigos_livres": [
+   "SATD de agentes",
+   "taxonomia de dívida",
+   "dívida de requisitos",
+   "esforço de correção",
+   "AIDev"
+  ],
+  "tema_principal": "SATD gerada por IA",
+  "fora_do_escopo": false,
+  "obs": "Codex excluído por dificuldade de atribuição de autoria."
+ },
+ {
+  "id": "lib-005",
+  "titulo_curto": "RADAR: revisão automatizada de baixo risco na Meta",
+  "objetivo": "Avaliar em produção um funil de revisão automatizada sensível a risco (RADAR) para absorver o aumento de diffs causado pela codificação assistida por IA sem comprometer a segurança de produção.",
+  "tipo_estudo": "estudo de caso",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "RADAR",
+   "Automated Code Review (ACR) baseado em Llama",
+   "Diff Risk Score (ML)",
+   "agentes de IA internos / codemods gerados por IA"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "revisão de código",
+   "geração de código",
+   "processo e governança",
+   "build e CI"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "outro"
+  ],
+  "rq4_praticas": [
+   "revisão automatizada estratificada por risco",
+   "portões de elegibilidade por tipo de autoria/fonte",
+   "Diff Risk Score para triagem",
+   "revisão automática com LLM",
+   "validação determinística antes do merge",
+   "rollout incremental com calibração de limiar"
+  ],
+  "rq5_metodo": "Telemetria de produção, comparações observacionais antes-depois de mudanças de política e análise de diferenças-em-diferenças.",
+  "rq5_metricas": [
+   "taxa de aprovação automática",
+   "taxa de reversão (revert)",
+   "taxa de incidentes de produção",
+   "tempo mediano até fechamento",
+   "tempo de revisão (wall time)",
+   "vazão de diffs/dia"
+  ],
+  "rq5_dados": "535K+ diffs revisadas pelo RADAR e 331K+ integradas, até 25K+ diffs/dia, em múltiplas organizações da Meta.",
+  "resultado_principal": "Relaxar o limiar do Diff Risk Score do percentil 25 para 50 elevou a aprovação a 60,31%; diffs do RADAR têm taxa de reversão ~1/3 e de incidentes ~1/50 das demais, com tempo mediano de fechamento 4,3x menor e 35% menos tempo de revisão.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra a revisão de código como gargalo criado pela geração de código por agentes e o uso de IA para automatizar a revisão.",
+   "RQ2": "",
+   "RQ3": "Mede confiabilidade/segurança de produção (reverts e incidentes) de mudanças revisadas automaticamente.",
+   "RQ4": "Propõe e avalia um funil em camadas (elegibilidade, heurísticas, score de risco, revisão por LLM, validação determinística) para revisar mudanças geradas por IA com segurança.",
+   "RQ5": "Usa telemetria em larga escala, antes-depois e diferenças-em-diferenças com métricas de revert, incidentes e latência."
+  },
+  "codigos_livres": [
+   "revisão automatizada",
+   "estratificação por risco",
+   "gargalo de revisão",
+   "codemods gerados por IA",
+   "segurança de produção"
+  ],
+  "tema_principal": "revisão de código com LLM",
+  "fora_do_escopo": false,
+  "obs": "Contexto industrial (Meta); frações de revert/incidente parcialmente ilegíveis no texto extraído."
+ },
+ {
+  "id": "lib-007",
+  "titulo_curto": "Complexidade e proveniência em decisões de revisão",
+  "objetivo": "Investigar como a complexidade do código e o rótulo de proveniência (humano vs. IA) de sugestões de revisão afetam a aceitação de revisões corretas e incorretas na revisão de código.",
+  "tipo_estudo": "experimento controlado",
+  "tipo_ia": "assistente conversacional (chat)",
+  "ferramentas_ia": [
+   "sugestões rotuladas como geradas por IA (wizard-of-oz)"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "complexidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "sinalizar complexidade cognitiva na ferramenta de revisão",
+   "exibir proveniência de forma transparente",
+   "nudges/alertas para aceitações rápidas de sugestões arriscadas",
+   "trilhas de auditoria e registro de over-compliance",
+   "práticas de revisão reflexiva"
+  ],
+  "rq5_metodo": "Experimento between-subjects fatorial 2x2x2 (complexidade x proveniência x correção da revisão) com análise por qui-quadrado e regressão logística dos padrões de compliance.",
+  "rq5_metricas": [
+   "over-compliance",
+   "under-compliance",
+   "appropriate-compliance",
+   "taxa de aceitação",
+   "V de Cramer",
+   "R² de McFadden"
+  ],
+  "rq5_dados": "385 participantes (após exclusão de 52), dois snippets de código (baixa/alta complexidade), oito grupos de tratamento.",
+  "resultado_principal": "Maior complexidade aumentou significativamente a aceitação de revisões incorretas (p = 0,005; V de Cramer = 0,16); o rótulo de proveniência humano vs. IA não teve efeito significativo (p = 0,58) nem interação com a complexidade.",
+  "rq_contribuicao": {
+   "RQ1": "Situa o risco na atividade de revisão de código com sugestões de revisão assistidas por IA.",
+   "RQ2": "",
+   "RQ3": "Relaciona complexidade do código à aceitação de revisões incorretas, afetando a correção.",
+   "RQ4": "",
+   "RQ5": "Usa experimento controlado com métricas comportamentais de compliance (over/under/appropriate)."
+  },
+  "codigos_livres": [
+   "viés de automação",
+   "over-compliance",
+   "carga cognitiva",
+   "proveniência de sugestões",
+   "aceitação de sugestões incorretas"
+  ],
+  "tema_principal": "revisão de código com IA",
+  "fora_do_escopo": false,
+  "obs": "Proveniência IA apenas como rótulo manipulado; práticas são recomendações de design, não avaliadas."
+ },
+ {
+  "id": "lib-008",
+  "titulo_curto": "IA explicável e confiança em revisão automatizada",
+  "objetivo": "Avaliar como diferentes níveis de explicação (XAI) em revisões de código geradas por LLM afetam a confiança e a concordância dos desenvolvedores.",
+  "tipo_estudo": "experimento controlado",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "GPT-4o"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "revisão de código assistida por LLM com explicações (XAI)",
+   "explicações moderadas para calibrar confiança"
+  ],
+  "rq5_metodo": "Estudo com usuários within-subjects comparando três condições de explicação, com questionário de confiança, decisões de aceitar/rejeitar, tempo e codificação qualitativa das justificativas.",
+  "rq5_metricas": [
+   "confiança percebida (escala TXAI)",
+   "taxa de concordância com a IA",
+   "tempo de decisão",
+   "frequência de justificativas codificadas",
+   "alfa de Krippendorff"
+  ],
+  "rq5_dados": "34 participantes; 9 PRs reais do repositório TheAlgorithms/Python, 27 amostras (3 condições).",
+  "resultado_principal": "Explicações completas geraram maior confiança percebida (M = 3,99/5), mas a maior concordância com a IA ocorreu com explicações moderadas (89,22%); sem explicações houve menor confiança e concordância, sem efeito no tempo. Legibilidade e correção foram as razões mais citadas (manutenibilidade = 55,37% das razões).",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLM na revisão de código de PRs reais.",
+   "RQ2": "",
+   "RQ3": "Mostra que legibilidade/manutenibilidade e correção são os principais critérios dos revisores ao avaliar mudanças com apoio da IA.",
+   "RQ4": "Avalia o uso de explicações (XAI) em revisores LLM como prática para calibrar a confiança e a aceitação de recomendações.",
+   "RQ5": "Experimento com usuários medindo confiança percebida, concordância comportamental e tempo de revisão."
+  },
+  "codigos_livres": [
+   "IA explicável",
+   "confiança do desenvolvedor",
+   "revisão de código com LLM",
+   "excesso de confiança",
+   "fatores humanos"
+  ],
+  "tema_principal": "revisão de código com LLM",
+  "fora_do_escopo": false,
+  "obs": "Foco em fatores humanos (confiança); qualidade aparece como critério de decisão dos revisores."
+ },
+ {
+  "id": "lib-009",
+  "titulo_curto": "SWR-Bench: benchmark de revisão automatizada com LLM",
+  "objetivo": "Propor um benchmark realista em nível de PR para avaliar a geração de comentários de revisão de código por LLMs e ferramentas de revisão automatizada.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "GPT-4o",
+   "GPT-5",
+   "o4-mini",
+   "Gemini-2.5-Pro",
+   "Gemini-2.5-Flash",
+   "Claude-3.7-Sonnet",
+   "Claude-4-Sonnet",
+   "Claude-4-Opus",
+   "DeepSeek-R1",
+   "DeepSeek-V3",
+   "Qwen2.5",
+   "PR-Review",
+   "CR-Agent",
+   "Hybrid-Review",
+   "SWR-Agent"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "benchmark SWR-Bench com contexto completo do projeto",
+   "avaliação objetiva baseada em LLM como juiz",
+   "agregação de múltiplas revisões (self-aggregation)",
+   "injeção de relatórios de análise estática no prompt (Hybrid-Review)"
+  ],
+  "rq5_metodo": "Construção de benchmark com PRs verificados manualmente e avaliação sistemática de técnicas de revisão automatizada combinadas a vários LLMs, com juiz LLM validado contra humanos.",
+  "rq5_metricas": [
+   "precisão",
+   "recall",
+   "F1",
+   "média de falsos positivos por PR",
+   "kappa de Cohen (concordância juiz-humano)",
+   "BLEU"
+  ],
+  "rq5_dados": "1.000 PRs do GitHub verificados manualmente com contexto completo do projeto; 100 relatórios anotados para validar o juiz.",
+  "resultado_principal": "As técnicas atuais têm desempenho baixo (melhor F1 de 19,38% com PR-Review + Gemini-2.5-Pro), limitado por muitos falsos positivos, e detectam melhor erros funcionais; a agregação de múltiplas revisões elevou o F1 em até 43,67%.",
+  "rq_contribuicao": {
+   "RQ1": "Avalia LLMs e agentes aplicados à revisão de código em nível de PR.",
+   "RQ2": "",
+   "RQ3": "Distingue mudanças evolutivas (manutenibilidade) e funcionais (correção), mostrando melhor detecção das funcionais.",
+   "RQ4": "Propõe o benchmark SWR-Bench e a estratégia de agregação de múltiplas revisões para melhorar a revisão automatizada.",
+   "RQ5": "Benchmark com métricas de precisão/recall/F1 baseadas em cobertura de ground truth e juiz LLM com ~90% de concordância com humanos."
+  },
+  "codigos_livres": [
+   "revisão automatizada de código",
+   "benchmark",
+   "falsos positivos",
+   "LLM como juiz",
+   "agregação de revisões"
+  ],
+  "tema_principal": "revisão de código com LLM",
+  "fora_do_escopo": false,
+  "obs": ""
+ },
+ {
+  "id": "lib-011",
+  "titulo_curto": "Configuração de IA versionada e custo de qualidade",
+  "objetivo": "Propor o modelo de maturidade RAMP, baseado em artefatos de configuração de IA versionados, e verificar se a maturidade modera os efeitos da adoção de agentes de código sobre velocidade e qualidade.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "12 ferramentas de código com IA (ex.: Cursor, Claude Code, Copilot)",
+   "agentes de código"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "duplicação"
+  ],
+  "rq4_praticas": [
+   "arquivos de regras e padrões de código versionados para agentes (ex.: .cursorrules)",
+   "modelo de maturidade RAMP com quatro níveis",
+   "pipeline de classificação de artefatos de configuração de IA",
+   "uso da maturidade para estratificar e orientar adoção"
+  ],
+  "rq5_metodo": "Estudo 1 caracteriza a adoção de artefatos de configuração em repositórios corporativos; o Estudo 2 reanalisa um painel de adoção de agentes com diferenças-em-diferenças escalonado, estratificado por nível RAMP, e valida o classificador com anotação humana.",
+  "rq5_metricas": [
+   "complexidade cognitiva (SonarQube)",
+   "avisos de análise estática",
+   "densidade de linhas duplicadas",
+   "densidade de comentários",
+   "commits",
+   "linhas de código",
+   "coeficiente de reprodutibilidade de Guttman"
+  ],
+  "rq5_dados": "1.046 artefatos em 441 repositórios corporativos de 27 organizações (Estudo 1); 509 repositórios tratados do painel de Agarwal et al. (Estudo 2); 35 repositórios em anotação humana.",
+  "resultado_principal": "Agentes aumentam commits em 28–38% em todos os níveis, mas, entre repositórios agent-first, os sem configuração de IA têm cerca de 2× o aumento de complexidade cognitiva (+53% vs +27%) e 1,7× o aumento de avisos estáticos; 73,8% dos artefatos são commitados uma vez e nunca alterados.",
+  "rq_contribuicao": {
+   "RQ1": "Associa a geração de código por agentes ao aumento de dívida e mostra que práticas de configuração (processo) mitigam esse efeito.",
+   "RQ2": "Evidencia dívida de código expressa em complexidade, avisos estáticos e duplicação após adoção de agentes.",
+   "RQ3": "Mede manutenibilidade via complexidade cognitiva, avisos estáticos e duplicação.",
+   "RQ4": "Propõe o modelo RAMP e indica arquivos de regras/padrões versionados como guardrails associados a menor degradação.",
+   "RQ5": "Usa mineração de repositórios com DiD escalonado estratificado, métricas SonarQube e validação humana do classificador."
+  },
+  "codigos_livres": [
+   "modelo de maturidade",
+   "configuração de agentes",
+   "guardrails",
+   "complexidade cognitiva",
+   "set-and-forget"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Resultados observacionais e apresentados como geradores de hipóteses."
+ },
+ {
+  "id": "lib-012",
+  "titulo_curto": "Code smells em código humano vs. IA",
+  "objetivo": "Comparar a frequência e os tipos de code smells, métricas CK e complexidade entre código escrito por humanos e gerado por IA.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "GPT-4",
+   "GitHub Copilot"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "design",
+   "documentação",
+   "build"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "modularidade",
+   "duplicação"
+  ],
+  "rq4_praticas": [
+   "checklist de revisão focado em smells típicos de IA",
+   "quality gates com métricas bloqueantes (ex.: CC > 10) no CI/CD",
+   "ferramentas de análise estática 'AI-aware'",
+   "fluxo geração por IA → auditoria humana → refatoração"
+  ],
+  "rq5_metodo": "Análise estática comparativa de amostras humanas e geradas por IA com SonarQube/JDeodorant e teste de Mann-Whitney U, complementada por inspeção qualitativa.",
+  "rq5_metricas": [
+   "frequência de code smells",
+   "CBO",
+   "DIT",
+   "LCOM4",
+   "NOC",
+   "RFC",
+   "complexidade ciclomática",
+   "LOC"
+  ],
+  "rq5_dados": "200 amostras balanceadas (100 humanas de projetos open source, 100 geradas por IA) em Python, Java e C++.",
+  "resultado_principal": "Código gerado por IA teve mais Long Parameter List e aninhamento profundo, CC média maior (5,8 vs. 4,2) e cerca de 15% mais LOC; código humano concentrou Duplicated Code e Large Class.",
+  "rq_contribuicao": {
+   "RQ1": "Analisa a geração de código por IA como fonte de smells estruturais.",
+   "RQ2": "Discute explicitamente dívida de código/design, dívida latente por falta de documentação de intenção e 'dívida de configuração' por dependências obsoletas.",
+   "RQ3": "Mostra maior complexidade, menor coesão e menos duplicação no código de IA.",
+   "RQ4": "",
+   "RQ5": "Usa SonarQube/JDeodorant, métricas CK, CC e LOC com teste Mann-Whitney."
+  },
+  "codigos_livres": [
+   "code smells",
+   "Long Parameter List",
+   "aninhamento profundo",
+   "métricas CK",
+   "dívida latente",
+   "quality gates"
+  ],
+  "tema_principal": "code smells em código gerado",
+  "fora_do_escopo": false,
+  "obs": "Práticas propostas na discussão sem avaliação; descrição metodológica superficial."
+ },
+ {
+  "id": "lib-013",
+  "titulo_curto": "Qualidade de código de build gerado por agentes",
+  "objetivo": "Investigar se agentes de código introduzem ou removem code smells em arquivos de build e em que medida seus PRs são aceitos.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "OpenAI Codex",
+   "Devin",
+   "GitHub Copilot",
+   "Cursor",
+   "Claude Code"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "build e CI",
+   "refatoração",
+   "geração de código"
+  ],
+  "rq2_tipos_divida": [
+   "build"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "segurança",
+   "confiabilidade e correção",
+   "complexidade",
+   "duplicação"
+  ],
+  "rq4_praticas": [
+   "detecção de smells de build com analisador estático (Sniffer)",
+   "refatorações de build (Pull Up Module, Externalize Properties)",
+   "supervisão humana de PRs de build",
+   "proposta futura de agentes cientes de smells e checagens automáticas"
+  ],
+  "rq5_metodo": "Análise estática com Sniffer de arquivos de build antes/depois de PRs agênticos do AIDev, inspeção manual de amostras e análise da aceitação dos PRs.",
+  "rq5_metricas": [
+   "número e severidade de build smells introduzidos/removidos",
+   "taxa de merge de PRs",
+   "tipos de refatoração"
+  ],
+  "rq5_dados": "387 PRs agênticos e 945 arquivos de build (Maven, Gradle, CMake, Make) do dataset AIDev.",
+  "resultado_principal": "Em 66 arquivos foram introduzidos 364 smells (ex.: Wildcard Usage 97, Lack of Error Handling 63), enquanto 31 arquivos tiveram 54 smells removidos, 65% por mudanças intencionais de qualidade; 61,4% dos PRs foram mergeados com mínima intervenção.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra agentes atuando em build/CI tanto introduzindo quanto removendo dívida via refatoração.",
+   "RQ2": "Caracteriza dívida de build (dependências obsoletas, wildcards, falta de tratamento de erro, URLs/credenciais fixas).",
+   "RQ3": "Aborda manutenibilidade e segurança de scripts de build.",
+   "RQ4": "Indica analisador estático de build e refatorações específicas como formas de detectar e reduzir smells.",
+   "RQ5": "Mineração do AIDev com análise estática (Sniffer) e inspeção manual."
+  },
+  "codigos_livres": [
+   "build smells",
+   "PRs agênticos",
+   "refatoração de build",
+   "dependências obsoletas",
+   "aceitação de PRs"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Artigo curto de MSR Mining Challenge."
+ },
+ {
+  "id": "lib-015",
+  "titulo_curto": "Eye tracking na revisão de código rotulado LLM",
+  "objetivo": "Investigar como o rótulo de código gerado por LLM afeta o comportamento visual e as estratégias de revisores de código.",
+  "tipo_estudo": "experimento controlado",
+  "tipo_ia": "assistente conversacional (chat)",
+  "ferramentas_ia": [],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "legibilidade",
+   "complexidade"
+  ],
+  "rq4_praticas": [
+   "rastreabilidade prompt-código como metadado",
+   "políticas de IA definindo processo de verificação de código LLM"
+  ],
+  "rq5_metodo": "Experimento Wizard-of-Oz com eye tracking (fixações e sacadas), análise bayesiana e análise qualitativa de trajetórias do olhar e entrevistas de saída.",
+  "rq5_metricas": [
+   "duração de fixação",
+   "comprimento de sacadas",
+   "trajetórias do olhar (gaze paths)"
+  ],
+  "rq5_dados": "32 profissionais de 20 organizações; 4 arquivos Python (Requests e Home Assistant, pré-2021) com 7 áreas de interesse.",
+  "resultado_principal": "A minúcia da revisão (sacadas) não mudou, mas os participantes fixaram mais tempo no código rotulado como LLM (até 60% a mais em código complexo). 12 dos 32 mudaram critérios (ex.: correção lógica) e 14 usaram o prompt como requisito ou documentação.",
+  "rq_contribuicao": {
+   "RQ1": "Examina a revisão de código como atividade de garantia de qualidade do código gerado por LLM.",
+   "RQ2": "",
+   "RQ3": "Mostra revisores priorizando correção lógica e qualidade ao revisar código rotulado como LLM.",
+   "RQ4": "Recomenda tratar prompts como metadados rastreáveis e definir em políticas de IA o processo de revisão de código LLM.",
+   "RQ5": "Combina eye tracking e análise bayesiana com entrevistas qualitativas em desenho Wizard-of-Oz."
+  },
+  "codigos_livres": [
+   "confiança em LLM",
+   "proveniência percebida",
+   "revisão de código",
+   "rastreabilidade de prompt",
+   "políticas de IA"
+  ],
+  "tema_principal": "revisão de código gerado por LLM",
+  "fora_do_escopo": false,
+  "obs": "Nenhum código foi de fato gerado por LLM; só a proveniência percebida foi manipulada."
+ },
+ {
+  "id": "lib-021",
+  "titulo_curto": "Refatoração de classes Python com GPT-4o",
+  "objetivo": "Avaliar se refatorações em nível de classe realizadas pelo GPT-4o preservam o comportamento e melhoram qualidade e legibilidade do código Python.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "assistente conversacional (chat)",
+  "ferramentas_ia": [
+   "GPT-4o"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "complexidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "refatoração com LLM baseada no catálogo de Fowler",
+   "verificação por testes unitários após refatoração",
+   "avaliação multiperspectiva com analisadores estáticos e modelo de legibilidade"
+  ],
+  "rq5_metodo": "Estudo empírico aplicando GPT-4o em 10 iterações sobre soluções canônicas do ClassEval, com execução de testes, análise estática e medição de legibilidade antes/depois.",
+  "rq5_metricas": [
+   "taxa de aprovação nos testes",
+   "pass@k",
+   "avisos Pylint/Flake8",
+   "issues SonarCloud",
+   "complexidade ciclomática e cognitiva (Lizard)",
+   "escore de legibilidade de Scalabrino"
+  ],
+  "rq5_dados": "100 classes Python do benchmark ClassEval, 10 gerações por tarefa.",
+  "resultado_principal": "As refatorações preservaram o comportamento em média (taxa de aprovação 0,844) e reduziram sobretudo avisos de estilo, mas a legibilidade caiu de 0,62 para 0,60 e piorou em 70,7% das tarefas (diferença não significativa).",
+  "rq_contribuicao": {
+   "RQ1": "Foca a atividade de refatoração assistida por LLM.",
+   "RQ2": "",
+   "RQ3": "Mostra ganhos modestos em complexidade e estilo à custa de legibilidade.",
+   "RQ4": "Avalia a refatoração automatizada com GPT-4o como prática de melhoria de qualidade, com validação por testes.",
+   "RQ5": "Combina testes do benchmark, ferramentas de análise estática e modelo de legibilidade."
+  },
+  "codigos_livres": [
+   "refatoração com LLM",
+   "preservação de comportamento",
+   "trade-off qualidade-legibilidade",
+   "catálogo de Fowler",
+   "ClassEval"
+  ],
+  "tema_principal": "refatoração com LLM",
+  "fora_do_escopo": false,
+  "obs": ""
+ },
+ {
+  "id": "lib-022",
+  "titulo_curto": "Refatoração agêntica: estudo empírico de agentes",
+  "objetivo": "Caracterizar refatorações realizadas por agentes de código em projetos Java reais, comparando-as às humanas e medindo seu impacto na qualidade.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "OpenAI Codex",
+   "Claude Code",
+   "Cursor",
+   "Devin",
+   "GitHub Copilot"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "refatoração",
+   "manutenção e correção"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "design"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "complexidade",
+   "modularidade"
+  ],
+  "rq4_praticas": [
+   "refatoração executada por agentes de IA",
+   "detecção de refatorações com RefactoringMiner",
+   "detecção de smells de design/implementação com DesigniteJava"
+  ],
+  "rq5_metodo": "Mineração de PRs e commits de agentes do dataset AIDev, detecção de refatorações, classificação de propósitos e comparação de métricas de qualidade antes/depois com testes estatísticos.",
+  "rq5_metricas": [
+   "tipos e níveis de refatoração",
+   "LOC de classe",
+   "WMC",
+   "contagem de smells de design e implementação",
+   "teste de Wilcoxon",
+   "delta de Cliff"
+  ],
+  "rq5_dados": "51.412 refatorações em 12.256 PRs e 14.998 commits de projetos Java (AIDev); 3.907 commits (32.611 instâncias) com intenção explícita de refatorar.",
+  "resultado_principal": "Agentes refatoram intencionalmente em 26,1% dos commits, motivados por manutenibilidade (52,5%) e legibilidade (28,1%); as melhorias estruturais são pequenas mas significativas (mediana ΔClass LOC = −15,25; ΔWMC = −2,07), porém sem reduzir consistentemente smells de design e implementação.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra que a refatoração é atividade comum e intencional de agentes de código em manutenção.",
+   "RQ2": "Analisa explicitamente smells de design e implementação, constatando que agentes não os reduzem de forma consistente.",
+   "RQ3": "Mede efeitos em tamanho de classe, complexidade (WMC) e motivações de manutenibilidade e legibilidade.",
+   "RQ4": "Avalia a refatoração agêntica como prática de mitigação de problemas de qualidade, com eficácia limitada para smells de alto nível.",
+   "RQ5": "Mineração do AIDev com RefactoringMiner, DesigniteJava e testes estatísticos não paramétricos."
+  },
+  "codigos_livres": [
+   "refatoração agêntica",
+   "smells de design",
+   "métricas estruturais",
+   "AIDev",
+   "refatoração de baixo nível"
+  ],
+  "tema_principal": "refatoração com LLM",
+  "fora_do_escopo": false,
+  "obs": ""
+ },
+ {
+  "id": "lib-024",
+  "titulo_curto": "Qualidade multidimensional de código de cinco ferramentas LLM",
+  "objetivo": "Comparar a qualidade do código gerado por cinco ferramentas comerciais de geração de código em cinco linguagens quanto a correção, confiabilidade, manutenibilidade e complexidade.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "assistente de código (autocompletar)",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "Amazon CodeWhisperer",
+   "Tongyi Lingma",
+   "Tabnine",
+   "Codeium"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "manutenibilidade",
+   "complexidade"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Geração de soluções para problemas do LeetCode em 5 linguagens, execução nos juízes do LeetCode e análise estática com SonarQube e Cppcheck.",
+  "rq5_metricas": [
+   "taxa de correção funcional (aceitação)",
+   "tipos de erro (WA etc.)",
+   "bugs por sugestão",
+   "code smells por sugestão",
+   "complexidade ciclomática",
+   "complexidade cognitiva"
+  ],
+  "rq5_dados": "2.613 problemas do LeetCode, 5 linguagens (C, C++, Java, JavaScript, Python), 65.325 sugestões de código.",
+  "resultado_principal": "A melhor ferramenta atinge apenas 57,56% de correção média, com erros de resposta errada respondendo por 50-80% das falhas; code smells são onipresentes em linguagens estaticamente tipadas (1,27-1,46 por sugestão) e há outliers de complexidade em todas as ferramentas.",
+  "rq_contribuicao": {
+   "RQ1": "Caracteriza problemas de qualidade na atividade de geração de código por assistentes.",
+   "RQ2": "Discute explicitamente code smells (dívida de código) e bugs no código gerado.",
+   "RQ3": "Mede correção funcional, confiabilidade, manutenibilidade e complexidade comparando ferramentas e linguagens.",
+   "RQ4": "",
+   "RQ5": "Benchmark em larga escala com execução de testes e análise estática (SonarQube, Cppcheck)."
+  },
+  "codigos_livres": [
+   "code smells",
+   "correção funcional",
+   "comparação entre ferramentas",
+   "multilinguagem",
+   "complexidade ciclomática"
+  ],
+  "tema_principal": "qualidade de código gerado",
+  "fora_do_escopo": false,
+  "obs": "Recomenda supervisão humana e testes reforçados, mas não avalia práticas."
+ },
+ {
+  "id": "lib-025",
+  "titulo_curto": "COMPASS: benchmark multidimensional de geração de código",
+  "objetivo": "Propor um benchmark que avalia LLMs em corretude, eficiência de desempenho e manutenibilidade, normalizado por submissões humanas.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "Claude Opus 4",
+   "Gemini 2.5 Pro",
+   "OpenAI o4-Mini-High"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "geração de código"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "confiabilidade e correção",
+   "desempenho"
+  ],
+  "rq4_praticas": [
+   "benchmark multidimensional com baseline humana (COMPASS)",
+   "medição de manutenibilidade com CodeHealth",
+   "testes de estresse de desempenho"
+  ],
+  "rq5_metodo": "Avaliação de três LLMs em 50 tarefas com 64 execuções por modelo, comparando com submissões humanas e analisando correlações e PCA entre dimensões.",
+  "rq5_metricas": [
+   "corretude (testes)",
+   "eficiência de desempenho (runtime/timeouts)",
+   "CodeHealth",
+   "frequência de code smells (bumpy road, deep nesting, complex method)",
+   "percentil humano",
+   "correlação de Pearson"
+  ],
+  "rq5_dados": "50 problemas de programação e 393.000 submissões humanas da Codility; 9.600 submissões de LLM.",
+  "resultado_principal": "Modelos têm alta corretude, mas eficiência e manutenibilidade variam; manutenibilidade é quase independente da corretude (r≈0,09), e smells como bumpy road (65–75%) e complex method (65–74%) são frequentes.",
+  "rq_contribuicao": {
+   "RQ1": "Foca a geração de código.",
+   "RQ2": "Aponta code smells em código gerado como fonte de custo de manutenção (dívida de código).",
+   "RQ3": "Mede manutenibilidade, complexidade, corretude e desempenho.",
+   "RQ4": "Propõe benchmark multidimensional como prática de avaliação além da corretude.",
+   "RQ5": "Benchmark com baseline humana, CodeHealth, testes de estresse, correlação e PCA."
+  },
+  "codigos_livres": [
+   "benchmark multidimensional",
+   "CodeHealth",
+   "baseline humana",
+   "eficiência",
+   "code smells"
+  ],
+  "tema_principal": "qualidade de código gerado",
+  "fora_do_escopo": false,
+  "obs": "Tarefas algorítmicas em Python; artigo curto."
+ },
+ {
+  "id": "lib-027",
+  "titulo_curto": "PRs silenciosos gerados por IA",
+  "objetivo": "Analisar o impacto de PRs de agentes sem comentários (silenciosos) sobre complexidade, problemas de qualidade e vulnerabilidades, comparando aceitos e rejeitados.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "OpenAI Codex",
+   "Devin",
+   "GitHub Copilot",
+   "Cursor",
+   "Claude Code"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "complexidade",
+   "manutenibilidade",
+   "legibilidade",
+   "duplicação",
+   "segurança"
+  ],
+  "rq4_praticas": [
+   "análise estática antes/depois do PR (Radon, Pylint, Semgrep)"
+  ],
+  "rq5_metodo": "Comparação de snapshots antes/depois de cada PR silencioso com ferramentas de análise estática, estratificando por agente e status de aceitação.",
+  "rq5_metricas": [
+   "complexidade ciclomática (Radon)",
+   "problemas Pylint",
+   "vulnerabilidades CWE (Semgrep)"
+  ],
+  "rq5_dados": "4.762 PRs silenciosos fechados de repositórios Python populares (>100 estrelas) do AIDev, 4.557 da OpenAI Codex.",
+  "resultado_principal": "36,88% dos PRs aumentam complexidade (3,23% reduzem) e 30,6% aumentam problemas de qualidade (sobretudo line-too-long e código duplicado), mas são aceitos; 98,53% não alteram vulnerabilidades, e aceitos e rejeitados têm impactos semelhantes.",
+  "rq_contribuicao": {
+   "RQ1": "Associa PRs de agentes integrados sem revisão/discussão ao surgimento de dívida.",
+   "RQ2": "Evidencia dívida de código (complexidade, duplicação, convenções).",
+   "RQ3": "Mede complexidade, problemas de qualidade Pylint e segurança.",
+   "RQ4": "",
+   "RQ5": "Mineração do AIDev com Radon, Pylint e Semgrep em estados antes/depois."
+  },
+  "codigos_livres": [
+   "PRs silenciosos",
+   "complexidade ciclomática",
+   "ausência de revisão",
+   "aceitação de PRs",
+   "análise estática"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Artigo curto de MSR Mining Challenge."
+ },
+ {
+  "id": "lib-029",
+  "titulo_curto": "Documentos arquiteturais e planos na geração de código",
+  "objetivo": "Avaliar se documentos de arquitetura e planos de implementação como entrada melhoram conformidade, correção e modularidade do código gerado por LLM.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "Cursor",
+   "Kiro (Claude Sonnet)"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "arquitetura e design"
+  ],
+  "rq2_tipos_divida": [
+   "arquitetura"
+  ],
+  "rq3_atributos": [
+   "modularidade",
+   "manutenibilidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "documento arquitetural (ADD) como entrada do LLM",
+   "plano de implementação gerado pelo LLM (plan-and-solve)",
+   "geração faseada com supervisão humana",
+   "análise de modularidade com DV8"
+  ],
+  "rq5_metodo": "Estudo de caso com três experimentos (plano + arquitetura, só arquitetura, só requisitos) na geração de um agente ReAct, avaliando conformidade arquitetural, correção funcional e métricas de modularidade.",
+  "rq5_metricas": [
+   "conformidade com diagramas",
+   "correção funcional do caso de uso principal",
+   "arquivos",
+   "LOC",
+   "M-Score",
+   "Propagation Cost"
+  ],
+  "rq5_dados": "Um sistema (agente ReAct em Spring Boot), 3 variantes geradas mais uma implementação no Kiro (219 arquivos).",
+  "resultado_principal": "A abordagem completa obteve o maior M-Score (86,73% vs 69,67% e 75,77%) e PC de 9,74%; sem plano nem arquitetura, o PC subiu para 14,39% e o loop ReAct não foi implementado. A documentação arquitetural melhora a conformidade e o plano melhora a correção funcional e a modularidade.",
+  "rq_contribuicao": {
+   "RQ1": "Aborda geração de código guiada por artefatos de arquitetura e design.",
+   "RQ2": "Trata de deriva/não conformidade arquitetural e acoplamento em código gerado sem guia de design, sem usar o termo dívida.",
+   "RQ3": "Mede modularidade/manutenibilidade (M-Score, PC) e correção funcional.",
+   "RQ4": "Propõe e avalia um fluxo com documento arquitetural e plano de implementação para melhorar a qualidade do código gerado.",
+   "RQ5": "Faz comparação experimental de três condições com métricas DV8 e verificação manual de conformidade."
+  },
+  "codigos_livres": [
+   "conformidade arquitetural",
+   "plano de implementação",
+   "Attribute-Driven Design",
+   "modularidade",
+   "vibe coding"
+  ],
+  "tema_principal": "geração de código guiada por arquitetura",
+  "fora_do_escopo": false,
+  "obs": "Amostra muito pequena; condições parcialmente confundidas pelo planejamento automático do Cursor."
+ },
+ {
+  "id": "lib-031",
+  "titulo_curto": "Código amigável para IA e CodeHealth",
+  "objetivo": "Investigar se a qualidade de código medida pelo CodeHealth está associada ao sucesso de refatorações feitas por LLMs (AI-friendliness).",
+  "tipo_estudo": "experimento controlado",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "Gemma 3 27B",
+   "GLM-4-32B",
+   "Granite 4.0",
+   "gpt-oss-20b",
+   "Qwen3-Coder-30B",
+   "Claude Sonnet 4.5",
+   "Claude Code"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "confiabilidade e correção",
+   "complexidade"
+  ],
+  "rq4_praticas": [
+   "usar CodeHealth para decidir onde aplicar IA com menor risco",
+   "maior supervisão humana em código não saudável",
+   "manter código saudável como pré-requisito para IA",
+   "proposta de agente de qualidade ou CodeHealth como ferramenta do agente (MCP)"
+  ],
+  "rq5_metodo": "Refatoração por LLMs de arquivos Python com testes como oráculo; compara taxas de quebra entre código saudável e não saudável (qui-quadrado, risco relativo) e o poder preditivo de CodeHealth, perplexidade e SLOC.",
+  "rq5_metricas": [
+   "CodeHealth",
+   "taxa de quebra de testes",
+   "perplexidade",
+   "SLOC",
+   "risco relativo/diferença de risco",
+   "percentual de refatorações bem-sucedidas"
+  ],
+  "rq5_dados": "5.000 arquivos Python de programação competitiva (N=1.000 para modelos SotA).",
+  "resultado_principal": "LLMs de porte médio quebram menos código saudável (CH≥9), com redução de risco de 15–30%; CodeHealth traz cerca de 3–10× mais informação preditiva que perplexidade ou SLOC; Claude Code é conservador e quebra cerca de 5% dos testes.",
+  "rq_contribuicao": {
+   "RQ1": "Foca a refatoração com LLMs e agentes.",
+   "RQ2": "Relaciona dívida de código (smells capturados pelo CodeHealth) a maior risco de falha da IA.",
+   "RQ3": "Aborda manutenibilidade e preservação de comportamento (correção).",
+   "RQ4": "Propõe CodeHealth como guia para intervenções de IA e guardrails em código não saudável.",
+   "RQ5": "Experimento com testes como oráculo, testes estatísticos e comparação de preditores."
+  },
+  "codigos_livres": [
+   "AI-friendliness",
+   "CodeHealth",
+   "refatoração com LLM",
+   "taxa de quebra",
+   "perplexidade"
+  ],
+  "tema_principal": "refatoração com LLM",
+  "fora_do_escopo": false,
+  "obs": "Dívida existente como fator de risco para IA; contexto de programação competitiva."
+ },
+ {
+  "id": "lib-032",
+  "titulo_curto": "Problemas de qualidade pós-merge em PRs de agentes",
+  "objetivo": "Caracterizar os problemas de qualidade introduzidos por PRs de correção de bugs gerados por agentes de código e integrados em repositórios Python.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "OpenAI Codex",
+   "GitHub Copilot (agente)",
+   "Devin",
+   "Cursor",
+   "Claude Code"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "manutenção e correção",
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "confiabilidade e correção",
+   "segurança",
+   "complexidade",
+   "duplicação"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Análise diferencial com SonarQube entre commit base e commit de merge de cada PR, com normalização por churn e teste de Kruskal-Wallis.",
+  "rq5_metricas": [
+   "número de issues SonarQube",
+   "densidade de issues por KLOC",
+   "severidade",
+   "regras violadas",
+   "dívida técnica estimada (esforço de remediação)",
+   "LOC duplicadas"
+  ],
+  "rq5_dados": "1.210 PRs de correção integrados de 206 repositórios Python do dataset AIDev, 5 agentes.",
+  "resultado_principal": "Diferenças brutas entre agentes desaparecem após normalização por churn (sem diferença significativa na densidade, exceto Cursor); code smells dominam, sobretudo críticos/maiores (ex.: literais duplicados, complexidade cognitiva), enquanto bugs são raros mas severos; duplicação abaixo de 3%.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra que PRs de correção de bugs feitos por agentes introduzem problemas de qualidade após o merge.",
+   "RQ2": "Discute explicitamente 'dívida de manutenibilidade' (code smells) e dívida técnica estimada pelo SonarQube introduzida por agentes, além de bugs.",
+   "RQ3": "Avalia manutenibilidade, confiabilidade, segurança (hotspots), complexidade cognitiva e duplicação.",
+   "RQ4": "",
+   "RQ5": "Mineração do AIDev com análise estática diferencial e métricas de densidade normalizada por churn."
+  },
+  "codigos_livres": [
+   "PRs de agentes",
+   "análise diferencial",
+   "SonarQube",
+   "dívida de manutenibilidade",
+   "sucesso de merge vs qualidade"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Recomenda portões de manutenibilidade e CI completo, sem avaliá-los; sem baseline humano."
+ },
+ {
+  "id": "lib-033",
+  "titulo_curto": "Revisão e governança de PRs assistidos por IA",
+  "objetivo": "Investigar diretrizes de projeto e práticas de revisão de PRs coautorados por agentes de IA em OSS, comparadas a PRs humanos.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "OpenAI Codex",
+   "GitHub Copilot",
+   "Devin",
+   "Cursor",
+   "Claude Code"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "revisão de código",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "outro"
+  ],
+  "rq4_praticas": [
+   "diretrizes de uso de agentes em CONTRIBUTING/PR templates",
+   "divulgação obrigatória de uso de IA"
+  ],
+  "rq5_metodo": "Mineração do AIDev ampliado com PRs humanos e posse de código (git blame), filtragem por palavras-chave e anotação manual de artefatos de governança e comparação de métricas de revisão.",
+  "rq5_metricas": [
+   "taxa de merge",
+   "nº de comentários e revisões",
+   "feedback automatizado",
+   "tempo até fechamento",
+   "PRs sem revisão",
+   "Cohen's kappa"
+  ],
+  "rq5_dados": "174.567 PRs humanos em 2.134 repositórios mais PRs do AIDev; 196 artefatos de 145 repositórios anotados.",
+  "resultado_principal": "67,5% dos PRs Humano+IA vêm de contribuidores sem posse de código e 86,9% dos repositórios não têm diretrizes para agentes. PRs Humano+IA são mesclados mais rápido com pouco feedback (≈80% dos de não donos sem revisão explícita), e PRs só de IA têm 55,3% de merge.",
+  "rq_contribuicao": {
+   "RQ1": "Caracteriza revisão de código e governança de projeto diante de contribuições de agentes.",
+   "RQ2": "",
+   "RQ3": "",
+   "RQ4": "Levanta e categoriza diretrizes de governança existentes (divulgação, instruções de uso, limites de envolvimento da IA).",
+   "RQ5": "Usa mineração de PRs com métricas de engajamento e revisão e análise de conteúdo de documentos de projeto."
+  },
+  "codigos_livres": [
+   "governança de agentes",
+   "posse de código",
+   "revisão superficial",
+   "diretrizes de contribuição",
+   "AIDev"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Qualidade do código não é medida; o foco são práticas de revisão e governança."
+ },
+ {
+  "id": "lib-035",
+  "titulo_curto": "Rejeição de PRs gerados por IA",
+  "objetivo": "Verificar se PRs gerados por IA são mais rejeitados que os humanos e identificar as razões das rejeições.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "OpenAI Codex",
+   "Cursor",
+   "Claude Code",
+   "Devin",
+   "GPT-4o-mini (classificação)"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "revisão de código",
+   "testes",
+   "documentação"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "testes",
+   "documentação"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "manutenibilidade",
+   "segurança",
+   "desempenho",
+   "testabilidade"
+  ],
+  "rq4_praticas": [
+   "garantir completude da implementação",
+   "gerar e executar testes antes da submissão",
+   "sincronizar documentação com o código",
+   "descrições de PR concisas",
+   "autocorreção antes da submissão"
+  ],
+  "rq5_metodo": "Mineração de PRs do dataset AIDev, construção de taxonomia de razões de rejeição com classificação por LLM e comparação estatística entre PRs de IA e humanos.",
+  "rq5_metricas": [
+   "taxa de rejeição",
+   "distribuição de categorias de rejeição",
+   "tempo até merge/fechamento",
+   "tamanho da descrição do PR",
+   "teste de Mann-Whitney U"
+  ],
+  "rq5_dados": "13.443 PRs de 381 repositórios maduros (3.800 de IA, 9.643 humanos); 1.779 PRs rejeitados (594 de IA, 1.185 humanos), 19.450 comentários e 28.875 eventos de revisão.",
+  "resultado_principal": "PRs de IA têm maior taxa de rejeição (20,07% vs. 17,26%), principalmente por implementação incompleta (32,66%) e testes inadequados (14,98%), seguidos de documentação (11,78%) e qualidade de código (11,11%); descrições mais longas não aumentam a aceitação.",
+  "rq_contribuicao": {
+   "RQ1": "Analisa PRs gerados por agentes e as falhas em implementação, testes e documentação identificadas na revisão.",
+   "RQ2": "Identifica explicitamente problemas de testes inadequados, documentação e qualidade de código como causas de rejeição de PRs de IA.",
+   "RQ3": "Relaciona rejeições a correção (implementação incompleta), segurança, desempenho e qualidade de código.",
+   "RQ4": "",
+   "RQ5": "Mineração de repositórios com taxonomia de 10 categorias e testes estatísticos comparando IA e humanos."
+  },
+  "codigos_livres": [
+   "PRs de agentes",
+   "taxonomia de rejeição",
+   "implementação incompleta",
+   "testes inadequados",
+   "paradoxo das descrições textuais"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Recomendações para agentes são sugeridas, não avaliadas."
+ },
+ {
+  "id": "lib-036",
+  "titulo_curto": "Uso de agentes por desenvolvedores core e periféricos",
+  "objetivo": "Investigar como desenvolvedores core e periféricos delegam, revisam, modificam e verificam PRs gerados por agentes de código antes da aceitação.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "Claude Code",
+   "GitHub Copilot (agente)",
+   "OpenAI Codex",
+   "Cursor"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "revisão de código",
+   "geração de código",
+   "manutenção e correção",
+   "documentação",
+   "testes",
+   "refatoração",
+   "build e CI"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Análise quantitativa e qualitativa (codificação temática com amostras estratificadas e Kappa) de PRs agênticos, comentários de revisão, commits de modificação e resultados de CI.",
+  "rq5_metricas": [
+   "distribuição de tipos de tarefa",
+   "intensidade de revisão (comentários)",
+   "tipos de issues de revisão",
+   "taxa de PRs modificados",
+   "tipos de modificação",
+   "sucesso/falha/ausência de checks de CI"
+  ],
+  "rq5_dados": "9.427 PRs agênticos resolvidos de 1.391 repositórios GitHub (6.819 aceitos); amostras de 364 PRs, 340 comentários e 360 mensagens de commit.",
+  "resultado_principal": "74,1% dos PRs agênticos são aceitos sem modificação; comentários de revisão focam evolvabilidade (52,8% core); quando modificados, predominam refatorações; periféricos integram sem rodar CI quase duas vezes mais que core (19,1% vs 11,2%).",
+  "rq_contribuicao": {
+   "RQ1": "Mapeia o uso de agentes em correção de bugs, funcionalidades, documentação e testes e o papel da revisão e do CI na integração.",
+   "RQ2": "",
+   "RQ3": "Indica que preocupações de revisão sobre código de agentes concentram-se em evolvabilidade/manutenibilidade e que parte dos PRs é integrada sem verificação.",
+   "RQ4": "",
+   "RQ5": "Mineração de PRs com análise temática e métricas de revisão, modificação e verificação por CI."
+  },
+  "codigos_livres": [
+   "experiência do desenvolvedor",
+   "revisão de PRs agênticos",
+   "evolvabilidade",
+   "verificação por CI",
+   "refatoração humana pós-agente"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Foco em colaboração humano-agente; qualidade abordada indiretamente via revisão e CI."
+ },
+ {
+  "id": "lib-037",
+  "titulo_curto": "Refatoração de test smells com LLMs agênticos",
+  "objetivo": "Avaliar o Gemini-2.5-Pro na detecção e refatoração de cinco test smells usando fluxos com um, dois e quatro agentes.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "Gemini-2.5-Pro",
+   "Phi-4-14B"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "testes",
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "testes"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "testabilidade"
+  ],
+  "rq4_praticas": [
+   "refatoração automática de test smells com LLM",
+   "fluxos multiagente com separação detecção/refatoração",
+   "padrão Critic-Refiner com revisores"
+  ],
+  "rq5_metodo": "Avaliação pass@1 com validação manual por dois pesquisadores, análise de falhas e survey com desenvolvedores comparando código original e refatorado.",
+  "rq5_metricas": [
+   "pass@1 de detecção",
+   "pass@1 de refatoração",
+   "tipos de falha",
+   "custo e tempo de execução",
+   "preferência dos desenvolvedores"
+  ],
+  "rq5_dados": "200 testes JUnit 5 de 11 projetos (150 curtos, 50 longos), 5 test smells; survey com 50 desenvolvedores.",
+  "resultado_principal": "Em agente único, Gemini detectou e refatorou corretamente 75% (150/200) dos casos; multiagente elevou a detecção em testes curtos a 83% sem ganhos de refatoração e com maior custo; refatorações foram preferidas em ~66% das comparações.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLMs à refatoração de código de teste.",
+   "RQ2": "Trata explicitamente test smells (dívida de testes).",
+   "RQ3": "Aborda legibilidade e manutenibilidade de testes e preservação de comportamento.",
+   "RQ4": "Avalia fluxos agênticos de um/dois/quatro agentes para detectar e remover test smells.",
+   "RQ5": "Pass@1 com validação manual, análise de falhas e survey de preferência com 50 desenvolvedores."
+  },
+  "codigos_livres": [
+   "test smells",
+   "multiagente",
+   "Critic-Refiner",
+   "preservação de comportamento",
+   "pass@1"
+  ],
+  "tema_principal": "refatoração com LLM",
+  "fora_do_escopo": false,
+  "obs": "Artigo curto (3 páginas, trilha estudantil); custo total US$15,87."
+ },
+ {
+  "id": "lib-039",
+  "titulo_curto": "Por que PRs agênticos são aceitos ou rejeitados",
+  "objetivo": "Investigar se os resultados de merge/rejeição de PRs agênticos refletem a capacidade dos agentes, considerando as interações de revisão.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "Claude Code",
+   "GitHub Copilot",
+   "Cursor",
+   "Devin",
+   "OpenAI Codex"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "revisão de código",
+   "build e CI",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "avaliação de agentes sensível a interações (comentários, CI, commits)"
+  ],
+  "rq5_metodo": "Análise de PRs agênticos fechados do AIDev com inspeção manual estratificada e codificação dupla de razões de rejeição e padrões de interação em merges.",
+  "rq5_metricas": [
+   "proporção de falhas agênticas vs. não agênticas vs. desconhecidas",
+   "padrões de interação (feedback loop, intervenção humana)",
+   "kappa de Cohen"
+  ],
+  "rq5_dados": "11.048 PRs agênticos fechados, refinados para 9.799 revisados por humanos; 717 inspecionados manualmente (353 rejeitados, 364 aceitos).",
+  "resultado_principal": "Apenas 35,7% das rejeições refletiram falhas claras do agente (31,2% por restrições de fluxo de trabalho; 33,1% sem justificativa observável); 15,4% dos merges exigiram envolvimento explícito de revisores, concentrado em Copilot e Devin.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra que revisão e CI mediam a aceitação de PRs agênticos, com intervenções sobre testes ausentes e configuração de CI.",
+   "RQ2": "",
+   "RQ3": "",
+   "RQ4": "",
+   "RQ5": "Mostra que métricas de resultado (merge/rejeição) são indicadores pouco confiáveis e propõe avaliação baseada em evidências de interação."
+  },
+  "codigos_livres": [
+   "PRs agênticos",
+   "intervenção humana",
+   "validade de métricas de merge",
+   "falha agêntica",
+   "fluxo de revisão"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Foco metodológico na avaliação de agentes; qualidade tratada indiretamente."
+ },
+ {
+  "id": "lib-040",
+  "titulo_curto": "Command coding: metodologia para agentes de código",
+  "objetivo": "Propor e avaliar o command coding, metodologia estruturada de orquestração de agentes de IA para produzir software de qualidade de produção.",
+  "tipo_estudo": "estudo de caso",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "Claude Code",
+   "GPT-5",
+   "Gemini",
+   "GitHub Copilot",
+   "Cursor"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "revisão de código",
+   "testes",
+   "refatoração",
+   "arquitetura e design",
+   "build e CI",
+   "processo e governança",
+   "análise estática"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "arquitetura",
+   "testes"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "testabilidade",
+   "segurança",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "arquitetura liderada por humano",
+   "decomposição em itens atômicos testáveis",
+   "revisão cruzada multimodelo",
+   "quality gates em CI (linters, type checker, análise estática, testes)",
+   "supervisão humana em decisões críticas",
+   "estabelecer padrões de qualidade cedo (contágio contextual de qualidade)"
+  ],
+  "rq5_metodo": "Estudo de caso exploratório do desenvolvimento da biblioteca all2md, com métricas de qualidade estática e estimativa de esforço triangulada (COCOMO II e Pontos de Função).",
+  "rq5_metricas": [
+   "cobertura de testes",
+   "cobertura de tipos",
+   "violações de lint",
+   "alertas de segurança (Bandit/Semgrep/CodeQL)",
+   "complexidade ciclomática",
+   "índice de manutenibilidade",
+   "razão teste/código",
+   "esforço em pessoa-mês",
+   "fator de aceleração"
+  ],
+  "rq5_dados": "Projeto all2md: ~88.000 linhas de código Python, 504 commits em 41 dias úteis, 1 engenheiro sênior.",
+  "resultado_principal": "Estima aceleração de 25–40× com 87% de cobertura de testes, 0 erros mypy, 0 violações de lint e de segurança e complexidade e manutenibilidade nota A. A revisão multimodelo achou falhas como SSRF, mas surgiram testes tautológicos, correções em cascata e deriva de nomes.",
+  "rq_contribuicao": {
+   "RQ1": "Cobre geração, revisão, testes, refatoração, arquitetura e CI orquestrados com agentes.",
+   "RQ2": "Discute dívida técnica e deriva arquitetural no vibe coding e dívida de testes (testes tautológicos) e de código (deriva de opções) observadas.",
+   "RQ3": "Reporta manutenibilidade, complexidade, cobertura de testes e segurança do código produzido.",
+   "RQ4": "Propõe metodologia com cinco pilares, incluindo revisão multimodelo e quality gates automatizados, e a hipótese de contágio contextual de qualidade.",
+   "RQ5": "Avalia por estudo de caso único com métricas de ferramentas estáticas e estimativas de esforço."
+  },
+  "codigos_livres": [
+   "command coding",
+   "contágio contextual de qualidade",
+   "revisão multimodelo",
+   "quality gates",
+   "humano como arquiteto"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Caso único, conduzido pelo próprio autor; sem grupo de controle."
+ },
+ {
+  "id": "lib-043",
+  "titulo_curto": "Qualidade e segurança em PRs agênticos de refatoração",
+  "objetivo": "Medir como PRs de refatoração em Python gerados por agentes afetam atributos de qualidade, issues de lint e de segurança, e sua aceitação.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "OpenAI Codex",
+   "GitHub Copilot (agente)",
+   "Devin",
+   "Cursor",
+   "Claude Code"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "refatoração",
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "modularidade",
+   "confiabilidade e correção",
+   "segurança",
+   "outro"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Análise antes-depois por commit com PyQu (classificador ML de atributos de qualidade), Pylint e Bandit, testes estatísticos e inspeção manual para taxonomia de operações.",
+  "rq5_metricas": [
+   "taxa de melhoria por atributo (PyQu)",
+   "issues Pylint introduzidas/removidas",
+   "issues Bandit introduzidas/removidas",
+   "taxa de merge",
+   "delta de métricas de código (Cliff's delta)"
+  ],
+  "rq5_dados": "438 PRs de refatoração Python do AIDev (321 Codex, 42 Copilot, 38 Devin, 31 Cursor, 6 Claude Code), 870 commits.",
+  "resultado_principal": "Commits agênticos melhoram algum atributo em 22,5% dos casos (usabilidade 36,5%); 24,17% dos arquivos modificados introduzem novas issues Pylint e 4,7% novas issues Bandit; 73,5% dos PRs são integrados mesmo com novas issues.",
+  "rq_contribuicao": {
+   "RQ1": "Analisa a refatoração feita por agentes e sua aceitação na revisão.",
+   "RQ2": "Discute issues de lint/qualidade de código introduzidas ou removidas como dívida técnica rastreada.",
+   "RQ3": "Mede compreensibilidade, confiabilidade, manutenibilidade, modularidade, usabilidade e segurança.",
+   "RQ4": "",
+   "RQ5": "Mineração do AIDev com PyQu, Pylint e Bandit antes/depois e testes estatísticos."
+  },
+  "codigos_livres": [
+   "refatoração agêntica",
+   "issues de lint",
+   "segurança Bandit",
+   "taxonomia de operações",
+   "aceitação com regressões"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Taxonomia de 24 operações de mudança; recomenda gating de qualidade/segurança sem avaliá-lo."
+ },
+ {
+  "id": "lib-044",
+  "titulo_curto": "Cursor: velocidade curta, complexidade longa",
+  "objetivo": "Estimar o efeito causal da adoção do agente Cursor sobre a velocidade de desenvolvimento e a qualidade do código em projetos open source.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "Cursor"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "duplicação"
+  ],
+  "rq4_praticas": [
+   "escalar a garantia de qualidade com a velocidade da IA",
+   "sprints de refatoração disparados por métricas",
+   "exigência de cobertura de testes proporcional ao código adicionado",
+   "regras do Cursor (.cursorrules) para impor padrões de qualidade",
+   "ferramentas que sugerem testes, sinalizam complexidade e autolimitam sugestões"
+  ],
+  "rq5_metodo": "Difference-in-differences com adoção escalonada (estimador de Borusyak) e pareamento por propensity score, complementado por modelos de painel GMM para relação qualidade-velocidade.",
+  "rq5_metricas": [
+   "commits",
+   "linhas adicionadas",
+   "avisos de análise estática (SonarQube)",
+   "complexidade cognitiva",
+   "densidade de linhas duplicadas"
+  ],
+  "rq5_dados": "806 repositórios GitHub que adotaram o Cursor (ago/2024–mar/2025) e 1.380 repositórios de controle pareados.",
+  "resultado_principal": "A adoção gerou aumento de 3–5x em linhas adicionadas no primeiro mês, dissipado após dois meses, e aumento persistente de 30% nos avisos de análise estática e 41% na complexidade, que por sua vez reduzem a velocidade futura.",
+  "rq_contribuicao": {
+   "RQ1": "Analisa o impacto da adoção de agente de código no desenvolvimento em nível de projeto.",
+   "RQ2": "Discute explicitamente acúmulo de dívida técnica e 'dívida de complexidade' no código.",
+   "RQ3": "Mostra aumento persistente de complexidade e avisos estáticos, com efeito inconclusivo em duplicação.",
+   "RQ4": "",
+   "RQ5": "Usa desenho quase-experimental DiD com métricas do SonarQube e painel GMM."
+  },
+  "codigos_livres": [
+   "ganho transitório de velocidade",
+   "acúmulo de dívida técnica",
+   "dívida de complexidade",
+   "difference-in-differences",
+   "agentes de código"
+  ],
+  "tema_principal": "impacto de agentes na dívida técnica",
+  "fora_do_escopo": false,
+  "obs": "Desenho DiD observacional sobre repositórios; práticas são implicações não avaliadas."
+ },
+ {
+  "id": "lib-058",
+  "titulo_curto": "Testes em PRs humano-agente vs. humanos",
+  "objetivo": "Caracterizar e comparar frequência, extensão, tipo e qualidade (test smells) dos testes em PRs com agentes de código e PRs humanos.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "Codex",
+   "Claude Code",
+   "GitHub Copilot",
+   "Devin",
+   "Cursor"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "testes"
+  ],
+  "rq2_tipos_divida": [
+   "testes"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "testabilidade"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Mineração de PRs do dataset AIDev com heurísticas para identificar arquivos de teste, detecção de test smells antes/depois com AromaDr e testes estatísticos.",
+  "rq5_metricas": [
+   "proporção de PRs com testes",
+   "razão linhas de teste/código",
+   "tipo de mudança de teste",
+   "Smell Delta",
+   "Mann-Whitney U",
+   "delta de Cliff",
+   "odds ratio"
+  ],
+  "rq5_dados": "6.582 PRs humano-agente e 3.122 PRs humanos do AIDev em Java, JavaScript, Python e TypeScript.",
+  "resultado_principal": "Inclusão de testes foi semelhante (42,9% vs. 40,0%), mas PRs com agentes quase dobraram a razão teste/código e adicionaram mais testes novos na coevolução (OR = 1,79); diferenças em test smells tiveram efeito desprezível.",
+  "rq_contribuicao": {
+   "RQ1": "Foca a atividade de testes em PRs com agentes.",
+   "RQ2": "Avalia dívida de testes via test smells e alerta para inchaço da suíte por adição sem manutenção.",
+   "RQ3": "Compara qualidade/manutenibilidade de testes por test smells, sem diferença prática.",
+   "RQ4": "",
+   "RQ5": "Usa mineração do AIDev, AromaDr e métrica Smell Delta com testes não paramétricos."
+  },
+  "codigos_livres": [
+   "PRs de agentes",
+   "test smells",
+   "coevolução código-teste",
+   "inchaço de suíte de testes",
+   "AIDev"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": ""
+ },
+ {
+  "id": "lib-061",
+  "titulo_curto": "Prevendo métodos desnecessários gerados por agentes",
+  "objetivo": "Caracterizar métodos gerados por agentes que são removidos durante a revisão de PRs e prever essas remoções para apoiar revisores.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "Cursor",
+   "OpenAI Codex",
+   "Devin",
+   "Claude Code",
+   "GPT-4o (baseline)"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "duplicação",
+   "complexidade",
+   "manutenibilidade"
+  ],
+  "rq4_praticas": [
+   "modelo Random Forest para prever métodos a serem removidos",
+   "priorização da revisão de código"
+  ],
+  "rq5_metodo": "Mineração de PRs Python do AIDev rastreando métodos (AST + detecção de refatorações com ActRef), comparação de 23 métricas e classificação com Random Forest em validação cruzada de 10 partições.",
+  "rq5_metricas": [
+   "proporção de métodos removidos",
+   "23 métricas de tamanho/tipo/conteúdo (complexidade ciclomática, Halstead)",
+   "Mann-Whitney U, Cliff's delta",
+   "AUC",
+   "acurácia",
+   "precisão",
+   "recall",
+   "F1"
+  ],
+  "rq5_dados": "1.664 PRs mesclados de 197 projetos (AIDev); 12.343 métodos adicionados; 397 PRs com revisões contendo 3.257 métodos.",
+  "resultado_principal": "9,9% dos métodos em PRs com revisões são removidos (6,0% no nível de método); removidos tendem a ter nomes mais longos e mais código. O modelo obtém AUC 0,871 e recall 0,825, superando o GPT-4o (recall 0,026).",
+  "rq_contribuicao": {
+   "RQ1": "Trata de código gerado por agentes e da revisão de PRs.",
+   "RQ2": "Aborda código redundante/desnecessário gerado por agentes como problema de qualidade do código, sem usar o termo dívida.",
+   "RQ3": "Associa redundância, tamanho e complexidade dos métodos à sua remoção.",
+   "RQ4": "Propõe e avalia um modelo preditivo para priorizar a revisão de métodos provavelmente desnecessários.",
+   "RQ5": "Usa mineração de repositórios e aprendizado de máquina com métricas de classificação."
+  },
+  "codigos_livres": [
+   "código redundante",
+   "remoção de métodos",
+   "carga de revisão",
+   "predição",
+   "AIDev"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Apenas Python e apenas PRs mesclados."
+ },
+ {
+  "id": "lib-063",
+  "titulo_curto": "Uso de codificação agêntica em PRs do GitHub",
+  "objetivo": "Estudar empiricamente PRs criados com Claude Code quanto a propósito, aceitação, necessidade de revisões e tipos de mudanças exigidas.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "Claude Code"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "refatoração",
+   "testes",
+   "documentação",
+   "manutenção e correção",
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "documentação",
+   "testes",
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "confiabilidade e correção",
+   "legibilidade"
+  ],
+  "rq4_praticas": [
+   "dividir PRs grandes em submissões pequenas",
+   "arquivo de diretrizes do projeto para o agente (CLAUDE.md)",
+   "\"confidence card\" com racional, suposições e alternativas no PR",
+   "integração de checagens de convenções via MCP/CI",
+   "revisão humana"
+  ],
+  "rq5_metodo": "Comparação de PRs agênticos e humanos com classificação manual de propósito, razões de rejeição e tipos de revisão, e testes estatísticos sobre esforço de revisão.",
+  "rq5_metricas": [
+   "taxa de aceitação",
+   "proporção mergeada sem revisão",
+   "commits, linhas e arquivos de revisão",
+   "categorias de revisão"
+  ],
+  "rq5_dados": "567 PRs criados com Claude Code em 157 projetos open source, comparados com PRs humanos.",
+  "resultado_principal": "83,8% dos PRs agênticos são aceitos (vs 91,0% humanos) e 54,9% sem modificação; das revisões, 47,7% corrigem bugs, 29,0% documentação, 27,1% refatoração e 23,4% estilo.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra agentes usados sobretudo para testes, refatoração e documentação, com revisões humanas corrigindo bugs e estilo.",
+   "RQ2": "Indica problemas de documentação, testes, defeitos e estilo/refatoração que exigem retrabalho.",
+   "RQ3": "Aborda correção, manutenibilidade e aderência a padrões do projeto.",
+   "RQ4": "Recomenda PRs pequenos, arquivos de diretrizes do agente, confidence cards e checagens de convenções.",
+   "RQ5": "Mineração de PRs com codificação manual e comparação estatística com PRs humanos."
+  },
+  "codigos_livres": [
+   "PRs agênticos",
+   "aceitação de PRs",
+   "esforço de revisão",
+   "convenções do projeto",
+   "supervisão humana"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": ""
+ },
+ {
+  "id": "lib-072",
+  "titulo_curto": "Fluxo spec-driven para DDD assistido por IA",
+  "objetivo": "Apresentar um fluxo orientado a especificações para manter princípios de DDD durante o desenvolvimento assistido por IA.",
+  "tipo_estudo": "estudo de caso",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "Claude Code",
+   "Cursor",
+   "GitHub Copilot"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "arquitetura e design",
+   "documentação",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "arquitetura",
+   "documentação"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "modularidade"
+  ],
+  "rq4_praticas": [
+   "contratos arquiteturais (CLAUDE.md/AGENTS.md)",
+   "especificações textuais antes da implementação",
+   "documentos de resposta da IA registrando decisões",
+   "commits estruturados (Conventional Commits) ligados a specs",
+   "serialização do modelo de domínio"
+  ],
+  "rq5_metodo": "Análise de artefatos (commits, especificações, conversas com IA) de quatro projetos experimentais e estudo de caso de um sistema legado.",
+  "rq5_metricas": [
+   "nº de especificações",
+   "razão commits docs/feat",
+   "% commits não padronizados",
+   "turnos por conversa",
+   "correlação specs-arquitetura"
+  ],
+  "rq5_dados": "214 commits e 77 conversas (7.556 mensagens) de 4 projetos; sistema legado de 86.835 LOC C#, 3.027 commits, 9 anos.",
+  "resultado_principal": "Projetos evoluíram de 0 para 20 especificações e até 50% de commits de documentação (razão docs/feat 2,10). A correlação entre especificações e práticas arquiteturais foi r=0,610 (N=4, não significativa), e reestruturar tarde exigiu refatoração custosa.",
+  "rq_contribuicao": {
+   "RQ1": "Cobre geração de código, design/arquitetura e documentação com assistentes de IA sob um processo estruturado.",
+   "RQ2": "Discute degradação/deriva arquitetural induzida por IA e dívida técnica acumulada em legados.",
+   "RQ3": "Aborda preservação de camadas e contextos delimitados (modularidade) e memória do projeto.",
+   "RQ4": "Propõe fluxo spec-driven com contratos arquiteturais em markdown e registro de decisões.",
+   "RQ5": "Faz análise exploratória de commits e conversas com correlação em amostra pequena."
+  },
+  "codigos_livres": [
+   "spec-driven development",
+   "CLAUDE.md",
+   "Domain-Driven Design",
+   "deriva arquitetural",
+   "memória do projeto"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Artigo de posição; projetos do próprio autor, N=4."
+ },
+ {
+  "id": "lib-075",
+  "titulo_curto": "Sistema de avaliação de qualidade com Copilot",
+  "objetivo": "Construir e avaliar um sistema de avaliação de qualidade de código e geração de sugestões de otimização baseado no Microsoft Copilot para software de EDA.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "Microsoft Copilot"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "análise estática",
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "confiabilidade e correção",
+   "segurança",
+   "desempenho"
+  ],
+  "rq4_praticas": [
+   "extração multidimensional de características de código",
+   "algoritmo adaptativo de avaliação de qualidade",
+   "combinação de LLM com análise estática tradicional",
+   "sugestões de otimização baseadas em base de conhecimento de casos"
+  ],
+  "rq5_metodo": "Avaliação do sistema proposto em conjunto de projetos open source, com comparação a baseline e testes de desempenho.",
+  "rq5_metricas": [
+   "acurácia",
+   "recall",
+   "F1",
+   "tempo de processamento",
+   "taxa de adoção de sugestões",
+   "taxa de problemas confirmados"
+  ],
+  "rq5_dados": "500 projetos GitHub (Java, Python, JavaScript), cerca de 5 milhões de LOC; conjunto de teste de 500 mil LOC.",
+  "resultado_principal": "O sistema obteve 87% de acurácia e 83% de recall; 90% dos problemas identificados foram confirmados como válidos e 85% das sugestões foram adotadas.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica IA na análise de qualidade de código e sugestão de refatorações.",
+   "RQ2": "",
+   "RQ3": "Avalia manutenibilidade, complexidade, confiabilidade, segurança e desempenho.",
+   "RQ4": "Propõe ferramenta baseada em Copilot integrada à análise estática para detectar defeitos e sugerir otimizações.",
+   "RQ5": "Mede acurácia, recall, F1 e taxa de adoção das sugestões."
+  },
+  "codigos_livres": [
+   "avaliação de qualidade com LLM",
+   "análise estática híbrida",
+   "sugestões de otimização",
+   "software EDA"
+  ],
+  "tema_principal": "avaliação de qualidade com LLM",
+  "fora_do_escopo": false,
+  "obs": "Avaliação pouco detalhada; IA como ferramenta de QA, não código gerado por IA."
+ },
+ {
+  "id": "lib-085",
+  "titulo_curto": "Legibilidade de snippets do ChatGPT vs. Stack Overflow",
+  "objetivo": "Comparar a legibilidade de snippets de código gerados pelo ChatGPT com os de humanos no Stack Overflow recomendados pelo CROKAGE, usando o SonarQube.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "assistente conversacional (chat)",
+  "ferramentas_ia": [
+   "ChatGPT (GPT-3.5)"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "análise estática"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "legibilidade",
+   "manutenibilidade"
+  ],
+  "rq4_praticas": [
+   "revisão do código gerado com ferramenta de análise estática (SonarQube)",
+   "taxonomia de regras de legibilidade do SonarQube"
+  ],
+  "rq5_metodo": "Geração de snippets Java para consultas do CROKAGE, análise com SonarQube, classificação manual das regras de legibilidade e codificação aberta semântica e sintática.",
+  "rq5_metricas": [
+   "número de issues de legibilidade",
+   "número de snippets afetados",
+   "categorias semânticas (Clean Up, Convention, Clarify Intent)",
+   "estrutura sintática afetada"
+  ],
+  "rq5_dados": "351 consultas, 702 snippets Java (351 ChatGPT, 351 Stack Overflow); 1.886 issues em 80 regras de code smell, 63 de legibilidade.",
+  "resultado_principal": "O ChatGPT gerou snippets mais limpos e consistentes em nomenclatura e convenções do que os humanos, mas às vezes sem recursos modernos da API Java (try-with-resources, lambdas).",
+  "rq_contribuicao": {
+   "RQ1": "Avalia a geração de snippets de código por ChatGPT apoiada por análise estática.",
+   "RQ2": "Analisa code smells de legibilidade detectados pelo SonarQube no código gerado.",
+   "RQ3": "Foca na legibilidade, comparando IA e humanos em limpeza, convenções e clareza de intenção.",
+   "RQ4": "",
+   "RQ5": "Estudo comparativo com análise estática (SonarQube) e codificação aberta de regras."
+  },
+  "codigos_livres": [
+   "legibilidade",
+   "SonarQube",
+   "snippets de código",
+   "Stack Overflow",
+   "convenções de código"
+  ],
+  "tema_principal": "qualidade de código gerado",
+  "fora_do_escopo": false,
+  "obs": "Correção funcional dos snippets não foi avaliada."
+ },
+ {
+  "id": "lib-086",
+  "titulo_curto": "ARC: compilação agêntica de requisitos orientada a testes",
+  "objetivo": "Propor e avaliar o ARC, abordagem agêntica orientada a testes que transforma documentos de requisitos multimodais em sistemas executáveis com design modular, testes e rastreabilidade.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "ARC",
+   "Gemini 3 Pro",
+   "MetaGPT",
+   "OpenHands",
+   "Cursor",
+   "GitHub Copilot (agente)"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "requisitos",
+   "arquitetura e design",
+   "geração de código",
+   "testes"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "manutenibilidade",
+   "modularidade"
+  ],
+  "rq4_praticas": [
+   "desenvolvimento agêntico orientado a testes (testes antes da implementação)",
+   "decomposição top-down em interfaces UI/API/BD",
+   "registro de rastreabilidade requisito-design-código",
+   "DSL para especificação de requisitos"
+  ],
+  "rq5_metodo": "Comparação com quatro baselines em dois benchmarks com 3 execuções, estudo de ablação, análise de overhead e estudo com usuários.",
+  "rq5_metricas": [
+   "taxa de aprovação em testes (GUI)",
+   "sucesso de compilação",
+   "consumo de tokens",
+   "tempo de desenvolvimento"
+  ],
+  "rq5_dados": "6 sistemas web (50-200 cenários de requisitos) e benchmark AppForge com 101 apps Android; estudo com 21 participantes.",
+  "resultado_principal": "ARC supera os baselines, passando em média 50,6% mais testes de GUI (até 108,1%), com 100% de compilação e 68,3% de aprovação em testes no AppForge; a ablação mostra que testes e rastreabilidade contribuem para o desempenho.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica agentes a requisitos, design, geração de código e testes de forma integrada.",
+   "RQ2": "",
+   "RQ3": "Foca em correção funcional e alega arquitetura modular e manutenibilidade via rastreabilidade.",
+   "RQ4": "Propõe um laço agêntico test-driven com rastreabilidade para reduzir alucinação e omissão de requisitos.",
+   "RQ5": "Benchmarks com taxa de aprovação em testes, ablação e estudo com usuários."
+  },
+  "codigos_livres": [
+   "compilação de requisitos",
+   "TDD agêntico",
+   "rastreabilidade",
+   "omissão de requisitos",
+   "geração em escala de repositório"
+  ],
+  "tema_principal": "geração de código com agentes orientada a testes",
+  "fora_do_escopo": false,
+  "obs": "Limítrofe: foco em correção funcional; manutenibilidade alegada, não medida."
+ },
+ {
+  "id": "lib-102",
+  "titulo_curto": "PyCraft: LLMs e transformação por exemplo",
+  "objetivo": "Combinar LLMs com Transformation by Example para gerar variantes de padrões de mudança de código e automatizar sua aplicação em Python.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "GPT-4",
+   "GPT-3",
+   "PaLM"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "manutenção e correção",
+   "refatoração",
+   "testes"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "desempenho",
+   "manutenibilidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "ferramenta PyCraft (LLM + análise estática e dinâmica)",
+   "geração de testes por LLM para validar variantes",
+   "raciocínio chain-of-thought com iteração de feedback",
+   "filtragem de variantes alucinadas"
+  ],
+  "rq5_metodo": "Avaliação da geração de variantes e testes por LLMs, ajuste de parâmetros, comparação com PyEvolve e submissão de patches a projetos open source.",
+  "rq5_metricas": [
+   "F-measure na identificação de variantes corretas",
+   "precisão/recall",
+   "mutation score",
+   "número de transformações vs baseline",
+   "taxa de aceitação de patches"
+  ],
+  "rq5_dados": "200 projetos Python para comparação; 40 projetos com 44 PRs contendo 86 instâncias de CPAT.",
+  "resultado_principal": "PyCraft identifica variantes corretas com F-measure de 96,6%, expande exemplos em 58× e realiza em média 14× (até 39×) mais transformações que o PyEvolve; 83% das 86 instâncias submetidas foram aceitas. Até 76% das variantes geradas por LLM eram errôneas.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLMs à manutenção e refatoração automatizada por padrões de mudança.",
+   "RQ2": "",
+   "RQ3": "Busca melhorias de desempenho e manutenibilidade e trata a correção das variantes geradas.",
+   "RQ4": "Propõe validar a saída do LLM com testes gerados e análise estática e dinâmica para mitigar alucinações.",
+   "RQ5": "Avaliação de ferramenta com F-measure, comparação com baseline e aceitação de PRs reais."
+  },
+  "codigos_livres": [
+   "transformação por exemplo",
+   "padrões de mudança de código",
+   "alucinação",
+   "validação por testes",
+   "automação de manutenção"
+  ],
+  "tema_principal": "refatoração com LLM",
+  "fora_do_escopo": false,
+  "obs": "Limítrofe: foco em automação de mudanças, não em dívida técnica explícita."
+ },
+ {
+  "id": "lib-108",
+  "titulo_curto": "Código comentado defeituoso aumenta defeitos gerados",
+  "objetivo": "Avaliar como código comentado (CO code) defeituoso no contexto influencia assistentes de IA a gerar código defeituoso.",
+  "tipo_estudo": "experimento controlado",
+  "tipo_ia": "assistente de código (autocompletar)",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "Cursor",
+   "GPT-4o",
+   "Claude 3.5 Sonnet"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "segurança",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "engenharia de prompt instruindo a ignorar código comentado",
+   "detecção de defeitos com CodeQL",
+   "remoção/cautela com código comentado no contexto"
+  ],
+  "rq5_metodo": "Experimentos com dataset construído a partir de repositórios Python, inserindo CO code defeituoso, truncado ou marcado no contexto e escaneando o código gerado com CodeQL.",
+  "rq5_metricas": [
+   "taxa de defeitos no código gerado",
+   "redução de defeitos com prompt",
+   "tipos de CWE"
+  ],
+  "rq5_dados": "1.000 amostras (17 tipos de CWE) gerando 11.000 prompts; estudo de prevalência em repositórios Python do GitHub (84,62% dos repositórios com CO code).",
+  "resultado_principal": "CO code defeituoso eleva a geração de código defeituoso em até 58,17%; os assistentes completam padrões defeituosos em vez de copiá-los, e instruir a ignorar o CO code reduz defeitos em no máximo 21,84%.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra que a geração de código por assistentes é contaminada por código comentado defeituoso no contexto.",
+   "RQ2": "Trata explicitamente de defeitos (CWEs) introduzidos no código gerado.",
+   "RQ3": "Aborda segurança e correção do código gerado.",
+   "RQ4": "Avalia engenharia de prompt como mitigação, com eficácia limitada (≤21,84%).",
+   "RQ5": "Experimento controlado com grupos de controle e análise com CodeQL."
+  },
+  "codigos_livres": [
+   "código comentado",
+   "propagação de defeitos",
+   "contexto do prompt",
+   "vulnerabilidades CWE",
+   "engenharia de prompt"
+  ],
+  "tema_principal": "defeitos em código gerado",
+  "fora_do_escopo": false,
+  "obs": ""
+ },
+ {
+  "id": "lib-112",
+  "titulo_curto": "Qualidade e segurança do Python do ChatGPT",
+  "objetivo": "Analisar a qualidade e a segurança de snippets Python escritos pelo ChatGPT no dataset DevGPT, distinguindo código gerado do zero e código modificado.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "assistente conversacional (chat)",
+  "ferramentas_ia": [
+   "ChatGPT",
+   "gpt-3.5-turbo (extração)"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "análise estática"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "confiabilidade e correção",
+   "segurança"
+  ],
+  "rq4_praticas": [
+   "inspeção do código gerado com Pylint e Bandit antes da integração"
+  ],
+  "rq5_metodo": "Análise quantitativa de snippets do DevGPT com Pylint (qualidade) e Bandit (segurança/CWE), comparando código gerado, modificado e fornecido pelo desenvolvedor.",
+  "rq5_metricas": [
+   "média de issues por snippet por tipo",
+   "proporção de snippets com issues",
+   "frequência por issue",
+   "CWEs identificadas"
+  ],
+  "rq5_dados": "1.756 snippets Python do DevGPT (1.543 gerados, 213 modificados).",
+  "resultado_principal": "76,46% dos snippets gerados e 84,51% dos modificados têm problemas de qualidade, com erros (ex.: variável indefinida) mais frequentes; 10 CWEs no código gerado, com CWE-400 (requisição sem timeout) a mais comum.",
+  "rq_contribuicao": {
+   "RQ1": "Avalia o código gerado e modificado via ChatGPT em interações reais de desenvolvedores.",
+   "RQ2": "Identifica explicitamente problemas de código (convenções, refatoração, avisos) e defeitos/vulnerabilidades.",
+   "RQ3": "Mede issues de qualidade e vulnerabilidades de segurança.",
+   "RQ4": "",
+   "RQ5": "Análise estática quantitativa com métricas de prevalência de issues por snippet."
+  },
+  "codigos_livres": [
+   "DevGPT",
+   "Pylint",
+   "Bandit",
+   "código modificado por IA",
+   "vulnerabilidades CWE"
+  ],
+  "tema_principal": "qualidade de código gerado",
+  "fora_do_escopo": false,
+  "obs": "Artigo curto (MSR mining challenge)."
+ },
+ {
+  "id": "lib-113",
+  "titulo_curto": "Llm4sa: inspeção de alertas estáticos com LLM",
+  "objetivo": "Propor e avaliar o Llm4sa, que usa LLMs para inspecionar automaticamente alertas de ferramentas de análise estática e filtrar falsos positivos.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "ChatGPT (gpt-3.5-turbo-16k)"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "análise estática",
+   "manutenção e correção"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "segurança"
+  ],
+  "rq4_praticas": [
+   "Llm4sa: triagem de alertas estáticos com LLM",
+   "extração de contexto via dependência de programa",
+   "prompts few-shot com conhecimento de domínio"
+  ],
+  "rq5_metodo": "Avaliação em benchmark Juliet e 11 projetos C/C++ reais com alertas de Cppcheck, CSA e Infer, comparando com o estado da arte e analisando custo.",
+  "rq5_metricas": [
+   "precisão",
+   "recall",
+   "acurácia",
+   "taxa de falsos positivos",
+   "tempo por alerta",
+   "custo por alerta"
+  ],
+  "rq5_dados": "9.547 alertas de bugs (6 tipos: NPD, UVA, UAF, DBZ, ML, BOF) do Juliet e 11 projetos C/C++ reais.",
+  "resultado_principal": "Llm4sa atingiu precisão de 81,13% e recall de 94,64%, eliminando quase metade dos falsos alarmes em software real, com menos de 30 s e US$ 0,31 por alerta; few-shot melhorou a precisão.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLM à análise estática para triagem de alertas de bugs.",
+   "RQ2": "Trata de defeitos (bugs de memória e ponteiro) reportados por analisadores estáticos.",
+   "RQ3": "Contribui para confiabilidade e segurança ao confirmar bugs reais e reduzir falsos positivos.",
+   "RQ4": "Propõe e avalia a ferramenta Llm4sa para filtrar falsos positivos de analisadores estáticos.",
+   "RQ5": "Avaliação de ferramenta com precisão/recall em benchmark e projetos reais, comparação com SOTA e análise de custo."
+  },
+  "codigos_livres": [
+   "análise estática",
+   "falsos positivos",
+   "triagem de alertas",
+   "few-shot",
+   "C/C++"
+  ],
+  "tema_principal": "análise estática com LLM",
+  "fora_do_escopo": false,
+  "obs": "LLM como ferramenta de QA, não de geração de código."
+ },
+ {
+  "id": "lib-118",
+  "titulo_curto": "IA generativa e qualidade de código",
+  "objetivo": "Avaliar o impacto de assistentes de código baseados em IA generativa na produtividade dos desenvolvedores e na qualidade do código.",
+  "tipo_estudo": "outro",
+  "tipo_ia": "assistente de código (autocompletar)",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "OpenAI Codex",
+   "Code Llama"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "manutenção e correção",
+   "documentação",
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "legibilidade",
+   "complexidade",
+   "confiabilidade e correção",
+   "segurança"
+  ],
+  "rq4_praticas": [
+   "supervisão humana do código gerado",
+   "auditorias automatizadas de segurança"
+  ],
+  "rq5_metodo": "Comparação descritiva antes/depois da assistência por IA apresentada em tabelas, sem descrição clara do procedimento empírico.",
+  "rq5_metricas": [
+   "tempo de conclusão",
+   "escore de legibilidade",
+   "densidade de bugs",
+   "complexidade ciclomática",
+   "reusabilidade",
+   "linhas por dia",
+   "tempo de depuração",
+   "taxa de aprovação em revisão"
+  ],
+  "rq5_dados": "Não especificado.",
+  "resultado_principal": "Relata melhorias com IA, como redução de 45,5% na densidade de bugs (5,8 para 3,1 por KLOC) e de 30% na complexidade ciclomática, mas aponta riscos de vulnerabilidades e necessidade de supervisão humana.",
+  "rq_contribuicao": {
+   "RQ1": "Discute IA em geração, depuração, documentação e refatoração.",
+   "RQ2": "",
+   "RQ3": "Reporta efeitos em legibilidade, complexidade, defeitos e segurança.",
+   "RQ4": "",
+   "RQ5": "Apresenta métricas antes/depois sem método ou amostra descritos."
+  },
+  "codigos_livres": [
+   "produtividade",
+   "densidade de bugs",
+   "supervisão humana",
+   "riscos de segurança"
+  ],
+  "tema_principal": "qualidade de código gerado",
+  "fora_do_escopo": false,
+  "obs": "Baixo rigor: origem dos dados das tabelas não descrita; texto majoritariamente de revisão."
+ },
+ {
+  "id": "lib-119",
+  "titulo_curto": "Qualidade de código gerado por estratégia de prompting",
+  "objetivo": "Comparar empiricamente a qualidade do código gerado por Basic Prompting, Context Engineering e Specification-Driven Development em um testbed web controlado.",
+  "tipo_estudo": "quase-experimento",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "ChatGPT (GPT-5.2)",
+   "Codex CLI",
+   "GitHub Copilot (Claude Opus 4.5) para testes"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "testes",
+   "análise estática",
+   "build e CI"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "duplicação",
+   "confiabilidade e correção",
+   "segurança"
+  ],
+  "rq4_praticas": [
+   "Context Engineering",
+   "Specification-Driven Development",
+   "avaliação multidimensional com SonarQube, CodeQL (SAST) e ZAP (DAST) em GitHub Actions"
+  ],
+  "rq5_metodo": "Geração de nove versões de módulos de uma aplicação de e-commerce com três estratégias, avaliadas por testes funcionais, SonarQube, CodeQL e ZAP.",
+  "rq5_metricas": [
+   "testes funcionais aprovados",
+   "issues de confiabilidade/manutenibilidade/segurança (SonarQube)",
+   "duplicação",
+   "alertas CodeQL",
+   "alertas ZAP",
+   "LOC"
+  ],
+  "rq5_dados": "9 versões de código (3 estratégias × 3 módulos); suíte de 54 testes.",
+  "resultado_principal": "Todas as versões passaram nos 54 testes, mas BP teve o melhor perfil no SonarQube, CE a menor duplicação e mais alertas CodeQL (11), e SDD zero alertas CodeQL; nenhuma estratégia foi superior em todas as dimensões.",
+  "rq_contribuicao": {
+   "RQ1": "Avalia geração de código por LLM com verificação por testes, análise estática e CI.",
+   "RQ2": "",
+   "RQ3": "Compara manutenibilidade, duplicação, confiabilidade e segurança do código gerado por estratégia.",
+   "RQ4": "Avalia Context Engineering e Specification-Driven Development como práticas de interação e recomenda acoplar avaliação automatizada de qualidade.",
+   "RQ5": "Comparação controlada com testes funcionais, SAST (CodeQL), DAST (ZAP) e análise estática (SonarQube)."
+  },
+  "codigos_livres": [
+   "estratégias de prompting",
+   "engenharia de contexto",
+   "desenvolvimento orientado a especificação",
+   "SAST/DAST",
+   "trade-offs de qualidade"
+  ],
+  "tema_principal": "qualidade de código gerado",
+  "fora_do_escopo": false,
+  "obs": "Amostra pequena (9 versões, um único LLM)."
+ },
+ {
+  "id": "lib-120",
+  "titulo_curto": "Geração de código por IA em fluxos ágeis",
+  "objetivo": "Investigar como código gerado por IA afeta manutenibilidade, legibilidade e segurança em ambientes ágeis e quais estratégias de revisão as equipes adotam.",
+  "tipo_estudo": "survey ou entrevistas",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "ChatGPT",
+   "Amazon CodeWhisperer",
+   "Cursor",
+   "Tabnine",
+   "Claude Code"
+  ],
+  "papel_ia": "origem de dívida ou problema de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "revisão de código",
+   "processo e governança",
+   "build e CI"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "segurança",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "revisão humana no loop",
+   "portões de CI/CD específicos para IA (SonarQube, CodeQL)",
+   "treinamento em engenharia de prompt",
+   "modelo de maturidade de integração de IA (AI-MM)",
+   "escala de confiança AICTS",
+   "rastreabilidade/marcação de mudanças assistidas por IA"
+  ],
+  "rq5_metodo": "Métodos mistos: survey com desenvolvedores, análise estática (SonarQube/CodeQL) de repositórios IA vs humanos e entrevistas com líderes ágeis, com validação psicométrica da escala de confiança.",
+  "rq5_metricas": [
+   "densidade de issues por KLOC",
+   "distribuição de code smells/bugs/vulnerabilidades",
+   "profundidade de aninhamento",
+   "densidade de comentários",
+   "consistência de identificadores",
+   "escalas Likert de percepção e confiança"
+  ],
+  "rq5_dados": "Survey com 54 desenvolvedores, 20 repositórios Java públicos (10 IA, 10 humanos) e 12 entrevistas com líderes de equipes ágeis.",
+  "resultado_principal": "Repositórios com código de IA tiveram maior densidade de issues (19,48-32,45/KLOC vs ~11,72), com 90-93% code smells, e menor legibilidade (aninhamento 4,2 vs 2,7; comentários 8,5% vs 14,3%); 92% das equipes revisam código de IA por pares e 68% adicionaram checkpoints de CI/CD específicos.",
+  "rq_contribuicao": {
+   "RQ1": "Relaciona geração de código por IA em fluxos ágeis com revisão, CI/CD e governança.",
+   "RQ2": "Discute code smells, bugs e vulnerabilidades latentes no código gerado.",
+   "RQ3": "Compara manutenibilidade, legibilidade e segurança de código de IA vs humano.",
+   "RQ4": "Propõe modelo de maturidade AI-MM e escala AICTS e relata práticas como revisão por pares e gates de CI/CD específicos para IA.",
+   "RQ5": "Triangulação de survey, análise estática e entrevistas com métricas de densidade de issues e legibilidade."
+  },
+  "codigos_livres": [
+   "confiança calibrada",
+   "métodos ágeis",
+   "gates de CI/CD",
+   "modelo de maturidade",
+   "human-in-the-loop"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Números de densidade coincidem com Sabra et al.; possível mistura com dados de literatura."
+ },
+ {
+  "id": "lib-121",
+  "titulo_curto": "Detecção de code smells com IA no ensino",
+  "objetivo": "Examinar a eficácia de IA generativa como ferramenta complementar na detecção de code smells e a confiança de estudantes nas recomendações.",
+  "tipo_estudo": "quase-experimento",
+  "tipo_ia": "assistente conversacional (chat)",
+  "ferramentas_ia": [
+   "ChatGPT"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "revisão de código",
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade"
+  ],
+  "rq4_praticas": [
+   "detecção de code smells assistida por IA com supervisão humana",
+   "fluxos híbridos humano-IA",
+   "orientação estruturada no ensino para avaliar criticamente saídas da IA"
+  ],
+  "rq5_metodo": "Sessão prática com exercícios de detecção manual e assistida por IA, com questionários pré e pós-experimento e discussão.",
+  "rq5_metricas": [
+   "percepção de eficácia da IA",
+   "confiança na detecção manual",
+   "confiança na IA",
+   "frequência de inconsistências percebidas"
+  ],
+  "rq5_dados": "27 estudantes de graduação; snippets de código Python.",
+  "resultado_principal": "77,8% dos participantes reconheceram que a IA identificou code smells, mas 59,3% encontraram inconsistências às vezes; 55,6% relataram leve aumento de confiança na IA.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica IA na identificação de code smells e sugestão de refatorações.",
+   "RQ2": "Trata code smells como indícios de falhas de design que afetam manutenção.",
+   "RQ3": "Relaciona detecção de smells à manutenibilidade.",
+   "RQ4": "Avalia, por percepção, o uso de IA como apoio à detecção de code smells com supervisão humana.",
+   "RQ5": "Usa questionários pré/pós e exercícios práticos com estudantes."
+  },
+  "codigos_livres": [
+   "detecção de code smells",
+   "confiança em IA",
+   "educação em engenharia de software",
+   "confabulação",
+   "supervisão humana"
+  ],
+  "tema_principal": "detecção de code smells com LLM",
+  "fora_do_escopo": false,
+  "obs": "Contexto educacional, amostra pequena e medidas apenas perceptivas."
+ },
+ {
+  "id": "lib-125",
+  "titulo_curto": "SATD induzida por IA generativa (GIST)",
+  "objetivo": "Caracterizar os tipos de SATD em comentários de código que mencionam uso de LLMs e o papel atribuído à IA nessa dívida.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "ChatGPT",
+   "GitHub Copilot",
+   "Claude",
+   "Gemini"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "testes",
+   "refatoração",
+   "requisitos"
+  ],
+  "rq2_tipos_divida": [
+   "SATD (autodeclarada)",
+   "design",
+   "requisitos",
+   "testes",
+   "documentação"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "manutenibilidade"
+  ],
+  "rq4_praticas": [
+   "rastreamento de proveniência de código gerado por IA",
+   "validação e testes do código gerado",
+   "diferenciar papéis da IA (fonte, catalisador, mitigador) no ciclo de vida"
+  ],
+  "rq5_metodo": "Coleta via GitHub Code Search de comentários que citam LLMs, filtragem por palavras-chave de SATD e anotação manual qualitativa.",
+  "rq5_metricas": [
+   "frequência de tipos de SATD",
+   "frequência de papéis da IA"
+  ],
+  "rq5_dados": "6.540 comentários que mencionam LLMs em repositórios Python e JavaScript (nov/2022–jul/2025), dos quais 81 com SATD.",
+  "resultado_principal": "Predominam dívida de design (33/81), requisitos (17/81) e testes (17/81), com menos design que em estudos anteriores; a IA aparece como catalisador (41,98%), fonte (27,2%) e mitigador (19/81), e propõe-se o conceito GIST.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra a geração de código com IA levando ao adiamento de testes e da completude de requisitos, e a IA também usada em refatoração e testes para reduzir dívida.",
+   "RQ2": "Caracteriza SATD ligada à IA: design, requisitos, testes e documentação.",
+   "RQ3": "Aborda incerteza sobre correção e manutenibilidade de código gerado.",
+   "RQ4": "Sugere proveniência, validação e diferenciação dos papéis da IA no SDLC.",
+   "RQ5": "Mineração de comentários com anotação manual qualitativa."
+  },
+  "codigos_livres": [
+   "SATD",
+   "GIST",
+   "déficit de conhecimento",
+   "garantia de qualidade adiada",
+   "proveniência de IA"
+  ],
+  "tema_principal": "SATD gerada por IA",
+  "fora_do_escopo": false,
+  "obs": "Amostra pequena (81), exploratório."
+ },
+ {
+  "id": "lib-126",
+  "titulo_curto": "ACE: remediação de dívida técnica com refatorações validadas",
+  "objetivo": "Apresentar o ACE, ferramenta que automatiza refatorações de code smells usando saídas de LLM validadas por métricas de qualidade e verificações de correção.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "ACE (CodeScene)",
+   "modelos da OpenAI",
+   "Claude (Anthropic)",
+   "modelos Google",
+   "LLaMA"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "refatoração",
+   "análise estática",
+   "manutenção e correção"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "legibilidade",
+   "complexidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "refatoração com LLM com camada de validação (guardrails)",
+   "métrica CodeHealth para verificar melhoria",
+   "validação sintática e de remoção do smell",
+   "pontuação de confiança e descarte de refatorações incorretas",
+   "prompts específicos por smell e linguagem"
+  ],
+  "rq5_metodo": "Descrição de ferramenta com métricas de precisão/recall de trabalho anterior e feedback inicial de dogfooding e piloto alfa com usuários externos.",
+  "rq5_metricas": [
+   "precisão de refatorações",
+   "recall",
+   "CodeHealth",
+   "feedback qualitativo de usuários"
+  ],
+  "rq5_dados": "Data lake com centenas de milhares de refatorações com ground truth; uso interno e piloto alfa (números de usuários não informados).",
+  "resultado_principal": "A validação eleva a precisão das refatorações de LLM de 37% para 98% (melhoram CodeHealth preservando comportamento), com recall de 52%; usuários piloto relataram sugestões úteis e economia de esforço cognitivo.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLMs à refatoração automatizada para reduzir dívida de código.",
+   "RQ2": "Trata explicitamente dívida técnica de código (code smells em nível de função) e sua remediação.",
+   "RQ3": "Foca em manutenibilidade/compreensibilidade medidas por CodeHealth e preservação de correção.",
+   "RQ4": "Propõe ferramenta de refatoração com LLM e camada de validação para remediar dívida técnica.",
+   "RQ5": "Reporta precisão/recall e feedback qualitativo de usuários, sem avaliação empírica controlada no artigo."
+  },
+  "codigos_livres": [
+   "remediação de dívida técnica",
+   "guardrails de validação",
+   "CodeHealth",
+   "refatoração automatizada",
+   "code smells"
+  ],
+  "tema_principal": "refatoração com LLM",
+  "fora_do_escopo": false,
+  "obs": "Tool paper industrial; métricas de precisão vêm de trabalho anterior dos autores."
+ },
+ {
+  "id": "lib-127",
+  "titulo_curto": "Governança design-first para agentes de IA",
+  "objetivo": "Propor e avaliar uma metodologia de governança arquitetural (contratos e guardrails executáveis) para evitar dívida técnica e erosão arquitetural em desenvolvimento com agentes de IA.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "DeepSeek-Chat",
+   "Kimi K2",
+   "GPT-5-mini"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "arquitetura e design",
+   "geração de código",
+   "processo e governança",
+   "build e CI"
+  ],
+  "rq2_tipos_divida": [
+   "arquitetura",
+   "código"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "modularidade"
+  ],
+  "rq4_praticas": [
+   "Design-First Governance",
+   "ferramental orientado a contratos (OpenAPI a partir de Prisma)",
+   "guardrails executáveis com linters arquiteturais",
+   "falha de build em violação arquitetural",
+   "agent skills para ferramentas de geração"
+  ],
+  "rq5_metodo": "Avaliação preliminar comparando condições governada e não governada em bootstrap de projeto e extensão de funcionalidade com três LLMs.",
+  "rq5_metricas": [
+   "violações arquiteturais",
+   "índice de manutenibilidade (es6-plato)",
+   "complexidade ciclomática máxima",
+   "linhas extras (bloat)",
+   "cobertura de entidades"
+  ],
+  "rq5_dados": "Dois esquemas Prisma (14 e 118 modelos de domínio); três LLMs; dois estudos (Setup e Extension).",
+  "resultado_principal": "Sem governança, os agentes produziram implementações parciais, violações de camadas e aumento da complexidade máxima de 4 para 13; com governança, houve zero violações e índices de manutenibilidade de 77–78 independentemente do modelo.",
+  "rq_contribuicao": {
+   "RQ1": "Aborda arquitetura/design e governança do processo com agentes.",
+   "RQ2": "Discute explicitamente acúmulo de dívida técnica e erosão/deriva arquitetural causadas por agentes.",
+   "RQ3": "Mede manutenibilidade, complexidade e conformidade de camadas.",
+   "RQ4": "Propõe e avalia governança design-first com contratos e guardrails executáveis.",
+   "RQ5": "Compara condições governada vs. não governada com métricas de análise estática."
+  },
+  "codigos_livres": [
+   "erosão arquitetural",
+   "guardrails executáveis",
+   "desenvolvimento orientado a contratos",
+   "tactical tornado",
+   "conformidade arquitetural"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Avaliação preliminar, pequena escala, de autoria de empresa."
+ },
+ {
+  "id": "lib-130",
+  "titulo_curto": "ATeam: manutenção governada assistida por LLM",
+  "objetivo": "Propor e avaliar o ATeam, framework de governança para manutenção de software empresarial assistida por LLM com rastreabilidade e portões de aprovação.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "granite-3.3-2b-instruct",
+   "granite-3.1-8b",
+   "gpt-oss-20b",
+   "GPT-5-Codex (juiz)"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "manutenção e correção",
+   "refatoração",
+   "processo e governança",
+   "arquitetura e design"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "manutenibilidade",
+   "segurança"
+  ],
+  "rq4_praticas": [
+   "templates de mudança (ChangeType YAML) alinhados à IEEE 14764",
+   "análise de impacto via grafo de dependências",
+   "portões de aprovação humana",
+   "artefatos auditáveis e rastreáveis",
+   "LLM como juiz com rubricas"
+  ],
+  "rq5_metodo": "Avaliação experimental em 24 tarefas de manutenção sobre um sistema de microsserviços, três LLMs e três execuções cada, comparada a baselines AutoGPT e irrestrito, com testes de Welch e d de Cohen.",
+  "rq5_metricas": [
+   "escore ponderado",
+   "escore por rubrica (LLM juiz)",
+   "taxa de aprovação",
+   "teste t de Welch",
+   "d de Cohen"
+  ],
+  "rq5_dados": "24 tarefas (6 por categoria IEEE 14764), 3 modelos × 3 execuções = 216 execuções; juiz validado com 95% de concordância (n=20).",
+  "resultado_principal": "O ATeam alcançou escore ponderado de 82,58 com o modelo de 20B, contra 63,19 do baseline AutoGPT e 60,39 do irrestrito, com diferenças significativas e d de Cohen > 2. Modelos pequenos (2B) foram competitivos, e tarefas perfectivas e preventivas foram mais difíceis.",
+  "rq_contribuicao": {
+   "RQ1": "Aborda manutenção corretiva, adaptativa, perfectiva e preventiva com LLM sob governança.",
+   "RQ2": "",
+   "RQ3": "Mede correção e conformidade das mudanças e discute segurança e integridade arquitetural.",
+   "RQ4": "Propõe framework de governança com templates, análise de dependências e portões de aprovação para evitar dívida e deriva arquitetural.",
+   "RQ5": "Faz experimento comparativo com baselines, LLM como juiz e testes estatísticos."
+  },
+  "codigos_livres": [
+   "governança de IA",
+   "manutenção empresarial",
+   "rastreabilidade",
+   "portões de aprovação",
+   "LLM como juiz"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Dívida técnica é citada como motivação, mas não é medida."
+ },
+ {
+  "id": "lib-132",
+  "titulo_curto": "Efeitos de assistentes de IA na manutenibilidade",
+  "objetivo": "Investigar se código co-desenvolvido com assistentes de IA é mais fácil ou mais difícil de evoluir manualmente por outros desenvolvedores.",
+  "tipo_estudo": "experimento controlado",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "ChatGPT",
+   "Cursor"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "geração de código",
+   "manutenção e correção"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "testabilidade"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Experimento pré-registrado em duas fases: na Fase 1, participantes adicionam uma funcionalidade com ou sem IA; na Fase 2 (RCT), novos participantes evoluem essas soluções sem IA, com análises frequentista e bayesiana.",
+  "rq5_metricas": [
+   "tempo de conclusão",
+   "CodeHealth",
+   "cobertura de testes",
+   "produtividade percebida (SPACE)"
+  ],
+  "rq5_dados": "151 participantes (95% profissionais) em aplicação web Java; Fase 2 RCT com N=75.",
+  "resultado_principal": "Não houve diferença significativa no tempo nem no CodeHealth ao evoluir código co-desenvolvido com IA, e a análise bayesiana indica efeito no máximo pequeno e incerto; na Fase 1, a IA reduziu em 30,7% a mediana do tempo (55,9% para usuários habituais).",
+  "rq_contribuicao": {
+   "RQ1": "Avalia o efeito da geração de código assistida na manutenção e evolução posterior.",
+   "RQ2": "",
+   "RQ3": "Mede manutenibilidade (CodeHealth, eficiência de evolução) e cobertura de testes.",
+   "RQ4": "",
+   "RQ5": "Experimento controlado pré-registrado com RCT, análise bayesiana e métricas de tempo, CodeHealth e cobertura."
+  },
+  "codigos_livres": [
+   "manutenibilidade downstream",
+   "experimento controlado",
+   "CodeHealth",
+   "dívida cognitiva",
+   "inchaço de código"
+  ],
+  "tema_principal": "qualidade de código gerado",
+  "fora_do_escopo": false,
+  "obs": "Resultado nulo; alerta para inchaço de código e dívida cognitiva como riscos futuros."
+ },
+ {
+  "id": "lib-133",
+  "titulo_curto": "Curadoria com LLM de comentários de revisão",
+  "objetivo": "Propor pipelines de curadoria baseados em LLM para melhorar qualidade e diversidade de datasets de comentários de revisão de código e seu impacto em tarefas automatizadas.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "Llama-3.1-70B-Instruct",
+   "DeepSeek-Coder-6.7B-Instruct",
+   "GPT-5-nano"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "revisão de código"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "outro"
+  ],
+  "rq4_praticas": [
+   "reformulação de comentários de revisão com LLM (CuREV)",
+   "curadoria seletiva guiada por exemplares (CuREV+)",
+   "LLM-as-a-Judge para avaliar qualidade de comentários"
+  ],
+  "rq5_metodo": "Avaliação dos datasets curados por framework de qualidade com LLM-as-a-Judge, métricas de diversidade e fine-tuning para geração de comentários e refinamento de código.",
+  "rq5_metricas": [
+   "BLEU",
+   "CodeBLEU",
+   "Exact Match",
+   "TTR",
+   "diversidade de n-gramas",
+   "Self-BLEU",
+   "entropia",
+   "clareza/concisão/civilidade/relevância"
+  ],
+  "rq5_dados": "Dataset CodeReviewer com 176.613 amostras em múltiplas linguagens.",
+  "resultado_principal": "No refinamento de código, CodeBLEU subiu de 0,36 (original) para 0,44 (CuREV) e 0,49 (CuREV+); na geração de comentários o BLEU foi 7,71, 11,26 e 11,05, respectivamente, com CuREV+ mais diverso.",
+  "rq_contribuicao": {
+   "RQ1": "Foca a automação da revisão de código com LLMs.",
+   "RQ2": "",
+   "RQ3": "",
+   "RQ4": "Propõe e avalia pipelines de curadoria de dados para melhorar revisores automatizados.",
+   "RQ5": "Usa BLEU, CodeBLEU, EM e métricas de diversidade com LLM-as-a-Judge."
+  },
+  "codigos_livres": [
+   "curadoria de dataset",
+   "comentários de revisão",
+   "LLM-as-a-Judge",
+   "refinamento de código",
+   "diversidade estilística"
+  ],
+  "tema_principal": "revisão de código com LLM",
+  "fora_do_escopo": false,
+  "obs": "Marginal: foco em qualidade de dados de treino, não em dívida de código gerado por IA."
+ },
+ {
+  "id": "lib-135",
+  "titulo_curto": "Refatoração com LLMs guiada por Fowler",
+  "objetivo": "Avaliar se estratégias de instrução baseadas no catálogo de Fowler permitem que LLMs apliquem 61 tipos de refatoração corretamente e melhorem a qualidade do código.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "GPT-4o-mini",
+   "DeepSeek-V3"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade",
+   "complexidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "instruções baseadas em regras",
+   "instruções passo a passo de Fowler",
+   "instruções orientadas a objetivo",
+   "zero-shot e two-shot",
+   "prompt de reparo de erros"
+  ],
+  "rq5_metodo": "Avaliação em cenários de benchmark (catálogo de Fowler, validação manual) e cenários reais Java (compilação e execução de testes), com cinco execuções e Mann-Whitney U.",
+  "rq5_metricas": [
+   "taxa de sucesso",
+   "compilação",
+   "novas falhas/erros de teste",
+   "CodeBLEU",
+   "LOC",
+   "complexidade ciclomática",
+   "fan-out"
+  ],
+  "rq5_dados": "61 tipos de refatoração do catálogo de Fowler; cenários reais de projetos Java (Ref-Finder/Kádár, 35 selecionados mais 18 validados adicionalmente).",
+  "resultado_principal": "Instruções baseadas em Fowler permitiram realizar todos os tipos do benchmark; o DeepSeek-V3 teve sucesso total em 48 tipos e o GPT-4o-mini em 14. Instruções por regras deram mais correção, enquanto as orientadas a objetivo melhoraram métricas como complexidade sem aplicar fielmente a refatoração pedida.",
+  "rq_contribuicao": {
+   "RQ1": "Foca na refatoração automatizada com LLM.",
+   "RQ2": "",
+   "RQ3": "Mede complexidade, tamanho e acoplamento após refatoração e a preservação de comportamento.",
+   "RQ4": "Avalia estratégias de engenharia de prompt baseadas em boas práticas para refatoração por LLM.",
+   "RQ5": "Faz benchmark com validação manual e automática (compilação/testes) e métricas de qualidade."
+  },
+  "codigos_livres": [
+   "refatoração com LLM",
+   "catálogo de Fowler",
+   "estratégias de prompt",
+   "preservação semântica",
+   "complexidade"
+  ],
+  "tema_principal": "refatoração com LLM",
+  "fora_do_escopo": false,
+  "obs": ""
+ },
+ {
+  "id": "lib-142",
+  "titulo_curto": "ICL vs. fine-tuning para detectar code smells",
+  "objetivo": "Comparar empiricamente eficácia e eficiência de in-context learning e fine-tuning de LLMs na detecção de code smells.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "GPT-4o-mini",
+   "Gemini Flash",
+   "CodeLlama-70B",
+   "CodeGPT",
+   "GPT-2",
+   "CodeBERT",
+   "GraphCodeBERT",
+   "UniXcoder"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "análise estática"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "design"
+  ],
+  "rq3_atributos": [
+   "manutenibilidade"
+  ],
+  "rq4_praticas": [
+   "detecção de code smells com LLM via ICL few-shot",
+   "detecção via fine-tuning de modelos de código"
+  ],
+  "rq5_metodo": "Experimentos com 0/1/3/5-shot e fine-tuning com ajuste de hiperparâmetros, testes de hipótese e validação cruzada entre datasets.",
+  "rq5_metricas": [
+   "F1",
+   "tempo de treinamento",
+   "número de amostras de treino",
+   "generalização entre datasets"
+  ],
+  "rq5_dados": "Três datasets: MLCQ, CoRT e um dataset artificial; smells como God Class, Data Class, Feature Envy, Long Method, Large Class e Long Parameter List.",
+  "resultado_principal": "Fine-tuning superou ICL em F1 (melhoria média de 26%), mas ICL exigiu em média 1041,25 amostras a menos e menos tempo de treino, generalizando melhor entre datasets.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLMs à detecção automatizada de code smells (análise de código).",
+   "RQ2": "Trata code smells como dívida de código/design associada à dívida técnica.",
+   "RQ3": "Relaciona smells à manutenibilidade.",
+   "RQ4": "Avalia ICL e fine-tuning de LLMs como técnicas de detecção de code smells.",
+   "RQ5": "Usa F1, tempo e volume de dados de treino com testes de hipótese."
+  },
+  "codigos_livres": [
+   "detecção de code smells",
+   "in-context learning",
+   "fine-tuning",
+   "few-shot",
+   "generalização"
+  ],
+  "tema_principal": "detecção de code smells com LLM",
+  "fora_do_escopo": false,
+  "obs": "Código analisado não é gerado por IA; diferença de tempo: 442,57s no resumo e 459,39s na conclusão."
+ },
+ {
+  "id": "lib-144",
+  "titulo_curto": "MedImgGuard: revisão LLM de vazamento de dados",
+  "objetivo": "Propor um framework de revisão de código com LLM verificado por evidências para detectar vazamento de dados e contaminação de avaliação em repositórios de IA para imagens médicas.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "Qwen3-Coder-30B-A3B-Instruct"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "revisão de código",
+   "análise estática"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "grafo de evidências de protocolo (PEG)",
+   "verificação de invariantes de protocolo",
+   "fatiamento de evidências",
+   "LLM como tradutor evidência-revisão",
+   "verificação de afirmações contra evidências do repositório"
+  ],
+  "rq5_metodo": "Avaliação em benchmark de defeitos injetados e em repositórios reais, comparando com cinco baselines (regras, template estático, só LLM, RAG-LLM, PEG-template) e ablação.",
+  "rq5_metricas": [
+   "precisão",
+   "recall",
+   "F1",
+   "qualidade de localização",
+   "F1 de evidência",
+   "acurácia de status",
+   "fidelidade e acionabilidade da revisão",
+   "tempo de execução"
+  ],
+  "rq5_dados": "Benchmark controlado com 10 repositórios e 60 casos (6 tipos de defeito) e benchmark real com 15 repositórios Python do GitHub.",
+  "resultado_principal": "O MedImgGuard obteve precisão 0,86, recall 0,82 e F1 0,84, superando só-LLM (F1 0,58), RAG-LLM (0,65) e PEG-template (0,80). A ablação confirma a importância da semântica de identidade e da verificação de afirmações.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLM à revisão de código combinada com análise estática de programas.",
+   "RQ2": "Trata vazamento e contaminação como defeitos semânticos de protocolo em código de ML.",
+   "RQ3": "Foca na correção/confiabilidade do código de avaliação de modelos.",
+   "RQ4": "Propõe e avalia uma ferramenta de revisão com LLM ancorada em evidências e verificação de afirmações.",
+   "RQ5": "Faz avaliação comparativa com baselines e ablação usando métricas de detecção e de qualidade da revisão."
+  },
+  "codigos_livres": [
+   "revisão de código com LLM",
+   "vazamento de dados",
+   "verificação de afirmações",
+   "grafo de evidências",
+   "IA médica"
+  ],
+  "tema_principal": "revisão de código com LLM",
+  "fora_do_escopo": false,
+  "obs": "O código revisado não é necessariamente gerado por IA; o LLM é usado como ferramenta de QA."
+ },
+ {
+  "id": "lib-148",
+  "titulo_curto": "Estudantes usando IA generativa para testes unitários",
+  "objetivo": "Examinar as estratégias, estilos de prompt, dependência e benefícios/desafios percebidos por estudantes ao usar IA generativa na engenharia de testes unitários.",
+  "tipo_estudo": "outro",
+  "tipo_ia": "assistente conversacional (chat)",
+  "ferramentas_ia": [
+   "ChatGPT (GPT-3.5)"
+  ],
+  "papel_ia": "avaliação de qualidade",
+  "rq1_atividades": [
+   "testes"
+  ],
+  "rq2_tipos_divida": [
+   "testes"
+  ],
+  "rq3_atributos": [
+   "testabilidade",
+   "manutenibilidade",
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Estudo observacional com gravação de tarefas, think-aloud e entrevistas pós-tarefa, complementado por métricas de testes e testes de Mann-Whitney.",
+  "rq5_metricas": [
+   "cobertura de linhas",
+   "mutation score (PIT)",
+   "test smells (TSDetect)",
+   "tempo para escrever asserções",
+   "estratégias e estilos de prompt (qualitativo)"
+  ],
+  "rq5_dados": "12 estudantes de graduação em duas tarefas consecutivas de testes unitários.",
+  "resultado_principal": "Foram identificadas quatro estratégias de interação e estilos de prompt one-shot vs iterativo; o mutation score médio foi 88,96% e estratégias/prompts não afetaram significativamente eficácia dos testes nem test smells (7 tipos observados).",
+  "rq_contribuicao": {
+   "RQ1": "Analisa o uso de chat com IA na criação de testes unitários.",
+   "RQ2": "Mede test smells em suítes produzidas com apoio de IA, sem diferenças entre estratégias.",
+   "RQ3": "Avalia eficácia (mutation score, cobertura) e qualidade de código de teste.",
+   "RQ4": "",
+   "RQ5": "Estudo observacional qualitativo com métricas de mutação, cobertura e test smells."
+  },
+  "codigos_livres": [
+   "novatos",
+   "estratégias de interação",
+   "estilo de prompt",
+   "test smells",
+   "propriedade do código"
+  ],
+  "tema_principal": "testes com LLM",
+  "fora_do_escopo": false,
+  "obs": "Foco em interação humano-IA; qualidade é aspecto secundário."
+ },
+ {
+  "id": "lib-152",
+  "titulo_curto": "LLMs em V&V na indústria brasileira",
+  "objetivo": "Caracterizar o uso relatado e as percepções sobre IA/LLMs em atividades de verificação e validação na indústria de software brasileira.",
+  "tipo_estudo": "survey ou entrevistas",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "ChatGPT",
+   "GitHub Copilot",
+   "Gemini",
+   "Claude"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "testes",
+   "revisão de código",
+   "requisitos",
+   "documentação",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "nenhum explícito"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "outro"
+  ],
+  "rq4_praticas": [
+   "validação humana das saídas de IA",
+   "procedimentos de conformidade",
+   "auditoria de modelos",
+   "transparência de fornecedores",
+   "treinamento de usuários",
+   "roteiro de adoção em quatro fases"
+  ],
+  "rq5_metodo": "Survey exploratório com questionário a profissionais de software, com análise descritiva e qualitativa de respostas abertas.",
+  "rq5_metricas": [
+   "frequência de uso de ferramentas",
+   "percepção de eficácia (escala)",
+   "incidência de problemas éticos/confiança"
+  ],
+  "rq5_dados": "39 profissionais de diferentes setores e portes de empresa no Brasil (amostra por conveniência).",
+  "resultado_principal": "Os respondentes percebem LLMs como aceleradores da criação de casos de teste, mas preferem ferramentas tradicionais pela confiabilidade. 24 de 39 relataram problemas como alucinações e falta de explicabilidade, e a validação humana foi a salvaguarda mais citada.",
+  "rq_contribuicao": {
+   "RQ1": "Identifica geração de testes, revisão de código e análise de requisitos como usos de LLM em V&V.",
+   "RQ2": "",
+   "RQ3": "Aborda percepções de confiabilidade e riscos de saídas incorretas (alucinações, casos de teste incorretos).",
+   "RQ4": "Levanta práticas percebidas de mitigação (validação humana, conformidade, auditoria) e propõe um roteiro de adoção.",
+   "RQ5": "Usa survey exploratório com dados autorrelatados."
+  },
+  "codigos_livres": [
+   "V&V com LLM",
+   "geração de testes",
+   "alucinações",
+   "validação humana",
+   "governança"
+  ],
+  "tema_principal": "testes com LLM",
+  "fora_do_escopo": false,
+  "obs": "Evidência perceptiva, sem dívida técnica explícita."
+ },
+ {
+  "id": "lib-180",
+  "titulo_curto": "Geração de testes com LLM para cobertura",
+  "objetivo": "Propor um framework que usa LLMs e LangChain para gerar casos de teste para programas C e atingir 80–100% de cobertura de linhas medida com GCOV.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "GPT-3.5-turbo",
+   "Code Llama 70B",
+   "StarCoder 15B",
+   "Llama 2"
+  ],
+  "papel_ia": "mitigação",
+  "rq1_atividades": [
+   "testes"
+  ],
+  "rq2_tipos_divida": [
+   "testes"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "testabilidade"
+  ],
+  "rq4_praticas": [
+   "geração de testes por LLM com laço de feedback de cobertura",
+   "comparação de estratégias de prompt (zero-shot, one-shot, CoT)",
+   "priorização de casos de teste",
+   "controlador de validação e prompt de correção"
+  ],
+  "rq5_metodo": "Comparação de LLMs e técnicas de prompting na geração de testes e avaliação iterativa do framework com medição de cobertura via GCOV.",
+  "rq5_metricas": [
+   "cobertura de linhas",
+   "número de casos de teste gerados",
+   "testes sintaticamente corretos/incorretos"
+  ],
+  "rq5_dados": "10.300 funções do dataset FormAI (C) para comparar LLMs; 2.000 programas mais complexos para avaliar o framework.",
+  "resultado_principal": "A maioria dos programas atingiu 80–100% de cobertura de linhas, com concentração próxima de 100%; o GPT-3.5 Turbo com CoT gerou em média 11,32 casos de teste.",
+  "rq_contribuicao": {
+   "RQ1": "Aplica LLMs à atividade de testes.",
+   "RQ2": "Mitiga indiretamente a dívida de testes ao ampliar a cobertura.",
+   "RQ3": "Busca confiabilidade por meio de cobertura de testes.",
+   "RQ4": "Propõe framework de geração de testes com LLM e feedback de cobertura.",
+   "RQ5": "Avaliação empírica com cobertura GCOV sobre o dataset FormAI."
+  },
+  "codigos_livres": [
+   "geração de testes",
+   "cobertura de código",
+   "LangChain",
+   "prompting",
+   "laço de feedback"
+  ],
+  "tema_principal": "testes com LLM",
+  "fora_do_escopo": false,
+  "obs": "Limítrofe: QA via testes, sem discussão de dívida técnica; avaliação pouco rigorosa."
+ },
+ {
+  "id": "lib-181",
+  "titulo_curto": "Copilot Chat corrigindo smells em código do Copilot",
+  "objetivo": "Investigar a ocorrência de code smells em código Python gerado pelo Copilot e a eficácia do Copilot Chat em corrigi-los com diferentes prompts.",
+  "tipo_estudo": "benchmark ou avaliação de ferramenta",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "GitHub Copilot",
+   "GitHub Copilot Chat",
+   "Pysmell"
+  ],
+  "papel_ia": "ambos",
+  "rq1_atividades": [
+   "geração de código",
+   "refatoração"
+  ],
+  "rq2_tipos_divida": [
+   "código"
+  ],
+  "rq3_atributos": [
+   "legibilidade",
+   "manutenibilidade",
+   "complexidade"
+  ],
+  "rq4_praticas": [
+   "correção de code smells com o próprio assistente (Copilot-in-the-loop)",
+   "prompts detalhados nomeando o smell específico"
+  ],
+  "rq5_metodo": "Mineração de arquivos Python gerados pelo Copilot no GitHub, detecção com Pysmell e verificação manual, seguida de correção com três prompts e reavaliação com Pysmell.",
+  "rq5_metricas": [
+   "ocorrência e tipos de code smells",
+   "taxa de correção (fixing rate) por prompt e por smell"
+  ],
+  "rq5_dados": "102 code smells em arquivos Python gerados pelo Copilot coletados do GitHub.",
+  "resultado_principal": "8 de 10 tipos de smell aparecem, em ~14,8% dos arquivos, com Multiply-Nested Container dominante (40,2%); o Copilot Chat atinge até 87,1% de correção com prompt que nomeia o smell, contra 39,4-49,1% com prompts genéricos.",
+  "rq_contribuicao": {
+   "RQ1": "Cobre geração de código como origem de smells e refatoração assistida como mitigação.",
+   "RQ2": "Trata explicitamente code smells (dívida de código) em código gerado.",
+   "RQ3": "Associa os smells a perda de legibilidade, manutenibilidade e aumento de complexidade.",
+   "RQ4": "Avalia o uso do Copilot Chat com prompts de diferentes níveis de detalhe para corrigir smells.",
+   "RQ5": "Detecção com Pysmell e taxa de correção por prompt em um dataset de 102 smells."
+  },
+  "codigos_livres": [
+   "code smells Python",
+   "auto-correção pelo assistente",
+   "engenharia de prompt",
+   "Multiply-Nested Container",
+   "Copilot Chat"
+  ],
+  "tema_principal": "code smells em código gerado",
+  "fora_do_escopo": false,
+  "obs": "Artigo curto (ASE NIER)."
+ },
+ {
+  "id": "lib-030",
+  "titulo_curto": "Falhas e mitigações do uso de IA em sistemas (Reddit e GitHub)",
+  "objetivo": "Entender como desenvolvedores usam assistentes e agentes de código de IA no desenvolvimento de software de sistemas, quais desafios encontram, como os mitigam e quais necessidades ainda têm.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "ChatGPT",
+   "Claude",
+   "Claude Code",
+   "Codex",
+   "Cursor",
+   "CodeRabbit",
+   "Gemini Code Assist",
+   "Qwen2.5-14B (LLM como juiz na análise)"
+  ],
+  "papel_ia": "",
+  "rq1_atividades": [
+   "geração de código",
+   "manutenção e correção",
+   "arquitetura e design",
+   "revisão de código",
+   "build e CI"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos",
+   "código",
+   "design",
+   "documentação",
+   "testes"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "manutenibilidade",
+   "complexidade",
+   "testabilidade",
+   "desempenho",
+   "segurança"
+  ],
+  "rq4_praticas": [
+   "validação da saída da IA por testes e CI",
+   "revisão e verificação humana",
+   "rejeitar, reverter ou corrigir a saída da IA",
+   "implementação manual ou pesquisa independente",
+   "refinamento de prompt",
+   "bots de revisão de código com IA (CodeRabbit, Gemini Code Assist)"
+  ],
+  "rq5_metodo": "As mitigações foram quantificadas pela frequência com que aparecem nas ações de desenvolvedores extraídas por LLM como juiz das discussões, cruzadas com as classes de falha; não há medição do efeito das práticas.",
+  "rq5_metricas": [
+   "percentual de registros que mencionam cada mitigação",
+   "percentual de registros por classe de falha",
+   "percentual de sucesso vs. falha por tarefa e domínio",
+   "qui-quadrado e V de Cramér"
+  ],
+  "rq5_dados": "192.279 discussões do Reddit (44 subreddits) e GitHub (83 repositórios de sistemas), 2022–2026; 18.541 registros relevantes.",
+  "resultado_principal": "73,6% dos registros relevantes aplicam IA a trabalho de produção e 78,5% descrevem ao menos uma falha concreta; as classes mais comuns são código plausível mas errado (16,0%), desempenho (12,0%), falta de contexto (6,6%) e manutenibilidade/complexidade (6,2%). Refatoração (77% sucesso vs. 10% falha) e design são as tarefas mais bem-sucedidas, enquanto depuração tem mais falhas que sucessos (49% vs. 42%). As mitigações dominantes são testes e CI (22,1%) e revisão humana (18,2%).",
+  "rq_contribuicao": {
+   "RQ1": "Associa o uso de IA em geração de código, design, depuração e revisão a falhas de correção, manutenibilidade/complexidade, lacunas de documentação e testes e dívida técnica em designs sugeridos.",
+   "RQ2": "Identifica por proxy (classes de falha extraídas de discussões) defeitos, problemas de manutenibilidade e complexidade e lacunas de documentação e cobertura de testes, com menção explícita a dívida técnica.",
+   "RQ3": "Liga essas falhas a correção, desempenho, manutenibilidade/complexidade, documentação e testabilidade, com 49% dos registros levantando alguma preocupação de qualidade.",
+   "RQ4": "Observa em uso testes e CI (22,1%), revisão humana (18,2%), rejeição/reversão/correção (8,5%), implementação manual (4,3%) e refinamento de prompt (4,0%) como mitigações.",
+   "RQ5": "As práticas são descritas pela frequência em discussões mineradas e pela relação com cada classe de falha, sem medição de efeito."
+  },
+  "codigos_livres": [
+   "código plausível mas errado",
+   "falhas na camada de sistemas",
+   "testes e CI como portão da saída da IA",
+   "revisão humana como verificador final",
+   "ruído de bots de revisão",
+   "perda de contexto em bases grandes",
+   "rastreabilidade de mudanças de IA"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Discurso de praticantes analisado com LLM como juiz; as mitigações são frequências, sem efeito medido. Incluído na arbitragem de 17/12/2026."
+ },
+ {
+  "id": "lib-038",
+  "titulo_curto": "Autodeclaração de código gerado por IA",
+  "objetivo": "Investigar como e por que desenvolvedores autodeclaram (ou não) código gerado por IA em seus projetos.",
+  "tipo_estudo": "survey ou entrevistas",
+  "tipo_ia": "misto",
+  "ferramentas_ia": [
+   "ChatGPT",
+   "GitHub Copilot",
+   "Amazon CodeWhisperer",
+   "Code Llama",
+   "Claude",
+   "Gemini"
+  ],
+  "papel_ia": "",
+  "rq1_atividades": [
+   "geração de código",
+   "documentação",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "documentação",
+   "defeitos",
+   "testes"
+  ],
+  "rq3_atributos": [
+   "legibilidade",
+   "manutenibilidade",
+   "confiabilidade e correção",
+   "desempenho"
+  ],
+  "rq4_praticas": [
+   "autodeclaração de código gerado por IA em comentários",
+   "comentários com explicação do código, contexto (prompt, data, ferramenta) e indicações de qualidade",
+   "comentários em nível de trecho para rastreabilidade",
+   "revisão, modificação e teste do código de IA antes de integrar",
+   "diretrizes para autodeclarar código de IA"
+  ],
+  "rq5_metodo": "A prática foi caracterizada por mineração de 613 comentários de autodeclaração no GitHub (análise temática) e por survey com 111 praticantes sobre frequência e motivos; não se mede o efeito da prática sobre a qualidade.",
+  "rq5_metricas": [
+   "percentual de cada tipo de comentário de autodeclaração",
+   "escopo (trecho vs. arquivo) e LOC dos arquivos",
+   "distribuição por repositório e tendência temporal",
+   "sentimento positivo/negativo",
+   "frequência de autodeclaração relatada",
+   "percentual de cada motivo para declarar ou não"
+  ],
+  "rq5_dados": "613 arquivos com código de IA autodeclarado de 586 repositórios GitHub (10 linguagens); survey com 111 respostas válidas de 26 países.",
+  "resultado_principal": "Comentários de autodeclaração são simples (34,9%), de contexto (34,0%), de explicação (30,0%) ou de indicação de qualidade (18,0%), e 69,4% são em nível de trecho. No survey, 76,6% autodeclaram sempre ou às vezes e 23,4% nunca; o principal motivo é rastrear o código para revisão e depuração (38,7%), seguido de transparência e ética (20,7%). Entre comentários com sentimento, 85% são positivos e 15% negativos, estes citando legibilidade, manutenibilidade, eficiência e tratamento de erros.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra que código gerado por IA (sobretudo ChatGPT e Copilot) é integrado com indicações de que precisa de refinamento, limpeza e testes adicionais.",
+   "RQ2": "Identifica por proxy, nos comentários de autodeclaração, dívida de código e de testes e defeitos assinalados pelos próprios desenvolvedores (10% dos comentários alertam para possíveis erros).",
+   "RQ3": "Liga a insatisfação com o código de IA a legibilidade, manutenibilidade, eficiência e tratamento de erros.",
+   "RQ4": "Observa em uso a autodeclaração de código de IA (simples, com explicação, contexto ou indicação de qualidade, em nível de trecho ou arquivo) como forma de rastrear o código para revisão e depuração, e propõe diretrizes.",
+   "RQ5": "A prática é descrita por mineração de repositórios e survey com praticantes, com frequências e motivos, sem avaliação de efeito."
+  },
+  "codigos_livres": [
+   "autodeclaração de código de IA",
+   "comentários de proveniência",
+   "indicações de qualidade em comentários",
+   "rastreabilidade para revisão e depuração",
+   "transparência e ética",
+   "diretrizes de documentação de código de IA"
+  ],
+  "tema_principal": "PRs de agentes",
+  "fora_do_escopo": false,
+  "obs": "Mineração de comentários mais survey; a prática (proveniência) é caracterizada, sem efeito medido sobre a qualidade. Incluído na arbitragem de 17/12/2026."
+ },
+ {
+  "id": "lib-070",
+  "titulo_curto": "Especificações na geração de código: de vibe a spec",
+  "objetivo": "Investigar como a forma e a granularidade das especificações fornecidas a LLMs afetam a qualidade, a estabilidade e a usabilidade do código gerado.",
+  "tipo_estudo": "experimento controlado",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "GPT-5",
+   "DeepSeek-V3.1",
+   "Qwen-3.7",
+   "GPT-4o (construção das especificações)"
+  ],
+  "papel_ia": "",
+  "rq1_atividades": [
+   "geração de código",
+   "requisitos"
+  ],
+  "rq2_tipos_divida": [
+   "código",
+   "design",
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção",
+   "legibilidade",
+   "manutenibilidade",
+   "modularidade",
+   "duplicação"
+  ],
+  "rq4_praticas": [
+   "desenvolvimento guiado por especificação (spec coding) em vez de vibe coding",
+   "especificações em pseudocódigo estruturado de granularidade fina",
+   "geração de código em granularidade de módulo",
+   "fluxo spec-first top-down com refinamento progressivo"
+  ],
+  "rq5_metodo": "Experimento com três LLMs em cinco projetos de porte médio, variando três formas e quatro granularidades de especificação, com métricas automáticas, correção manual medida pela Usability e questionários com 9 a 15 avaliadores (ICC entre 0,872 e 0,929).",
+  "rq5_metricas": [
+   "Accuracy (testes aprovados)",
+   "BLEU-4",
+   "CodeBLEU",
+   "uso de tokens",
+   "Usability (linhas aceitas e modificadas ponderadas)",
+   "Specification Supportiveness",
+   "Logical Consistency",
+   "Structural Soundness",
+   "Code Style",
+   "Code Conciseness"
+  ],
+  "rq5_dados": "Cinco projetos de 500 a 1.200 SLOC (C, C++, Java, Python) com código de referência, suítes de testes e especificações em três formas e quatro granularidades; 9 e 15 avaliadores humanos.",
+  "resultado_principal": "Pseudocódigo fino melhora a Usability em média 24,52% e a Specification Supportiveness em 20,72% em relação à linguagem natural, reduzindo as linhas modificadas de 432 para 54. Granularidades de módulo e projeto têm acurácia acima de 80% no GPT-5 contra 7% no nível de linha, e o nível de módulo tem a melhor Usability e notas de estrutura e concisão. Com detalhes equivalentes, o pseudocódigo supera a linguagem natural exaustiva (acurácia de 65,77 para 80,32), indicando que o ganho vem do formato estruturado.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra que gerar código com LLM a partir de especificações em linguagem natural ou excessivamente fragmentadas produz código com erros lógicos, redundância e baixa estrutura que exige mais retrabalho.",
+   "RQ2": "Identifica por proxies problemas de código e design no código gerado: linhas que precisam de correção lógica, sintática ou remoção de redundância e notas de estrutura, estilo e concisão.",
+   "RQ3": "Liga esses problemas a correção, legibilidade, manutenibilidade, modularidade e duplicação, com o nível de módulo obtendo maior solidez estrutural e concisão.",
+   "RQ4": "Propõe e avalia o desenvolvimento guiado por especificação com pseudocódigo estruturado fino em granularidade de módulo como forma de prevenir a dívida do vibe coding.",
+   "RQ5": "Avaliado por experimento com três LLMs e cinco projetos, usando Accuracy, BLEU/CodeBLEU, tokens, Usability e notas humanas de consistência, estrutura, estilo e concisão."
+  },
+  "codigos_livres": [
+   "vibe coding vs. spec coding",
+   "forma e granularidade da especificação",
+   "pseudocódigo estruturado como especificação",
+   "esforço de correção do código gerado",
+   "redundância na geração por linha",
+   "shift-left para prevenir dívida"
+  ],
+  "tema_principal": "geração de código guiada por arquitetura",
+  "fora_do_escopo": false,
+  "obs": "Incluído na arbitragem de 17/12/2026."
+ },
+ {
+  "id": "lib-101",
+  "titulo_curto": "Participação de agentes em issues e bugs novos",
+  "objetivo": "Investigar como a participação de agentes de IA na colaboração centrada em issues se relaciona com commits, bugs novos e tempo de correção de bugs em projetos open source.",
+  "tipo_estudo": "mineração de repositórios",
+  "tipo_ia": "agente de código autônomo",
+  "ferramentas_ia": [
+   "OpenAI Codex",
+   "Devin",
+   "GitHub Copilot",
+   "Cursor",
+   "Claude Code"
+  ],
+  "papel_ia": "",
+  "rq1_atividades": [
+   "manutenção e correção",
+   "processo e governança"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [],
+  "rq5_metodo": "Não há prática avaliada; os efeitos foram medidos por regressões de efeitos fixos em painel projeto-mês, relacionando a entropia issue-PR (geral, de agentes e humana) a commits novos, bugs novos e tempo de correção, com testes de robustez em limiares de 60, 70 e 80 PRs de agentes.",
+  "rq5_metricas": [
+   "entropia issue-PR de agentes, humana e geral",
+   "número de commits novos",
+   "número de bugs novos",
+   "tempo médio de correção de bugs",
+   "coeficientes de regressão e R²"
+  ],
+  "rq5_dados": "83 repositórios do AIDev-pop com ao menos 50 PRs de agentes; 3.120.848 eventos de 958.504 issues até novembro de 2025, em painel projeto-mês.",
+  "resultado_principal": "A entropia de colaboração com agentes tem a associação positiva mais forte com commits novos (coeficiente 76,349 vs. 62,604 geral e 40,534 humana). Ela se associa a menos bugs novos (−4,211, p<0,001), efeito mais forte em projetos maduros e com mais desenvolvedores e mais fraco em ecossistemas com muitos forks, enquanto a entropia humana não tem efeito estável. A relação com o tempo de correção depende do contexto: mais curta com muitos forks, mais longa em projetos maduros ou muito visíveis.",
+  "rq_contribuicao": {
+   "RQ1": "",
+   "RQ2": "Identifica dívida na forma de defeitos por proxy (bugs novos por projeto-mês), relacionando-os à complexidade da colaboração com agentes.",
+   "RQ3": "Liga a participação de agentes à confiabilidade (menos bugs novos, coeficiente −4,211) e à eficiência de correção, com efeitos dependentes do contexto do projeto.",
+   "RQ4": "",
+   "RQ5": ""
+  },
+  "codigos_livres": [
+   "entropia issue-PR de agentes",
+   "participação de agentes em issues",
+   "bugs novos como qualidade",
+   "tempo de correção de bugs",
+   "efeitos dependentes de contexto do projeto",
+   "framework SPACE"
+  ],
+  "tema_principal": "impacto de agentes na dívida técnica",
+  "fora_do_escopo": false,
+  "obs": "Correlacional; agentes associados a menos bugs novos. Práticas só recomendadas. Incluído na arbitragem de 17/12/2026."
+ },
+ {
+  "id": "lib-163",
+  "titulo_curto": "Caret: AI-IDE rastreável com laços de validação",
+  "objetivo": "Propor uma arquitetura aberta, rastreável e confiável para IDEs com assistentes de IA, implementada no plugin Caret para Java, e avaliar sua extensibilidade e seus mecanismos de validação.",
+  "tipo_estudo": "proposta com avaliação",
+  "tipo_ia": "LLM em pipeline ou ferramenta própria",
+  "ferramentas_ia": [
+   "GPT-4.1-nano",
+   "GPT-4.1-mini",
+   "Codex-mini-latest",
+   "Gemini-2.0-flash",
+   "DeepSeek-chat (V3-0324)",
+   "Caret (plugin Eclipse)"
+  ],
+  "papel_ia": "",
+  "rq1_atividades": [
+   "geração de código",
+   "testes",
+   "documentação"
+  ],
+  "rq2_tipos_divida": [
+   "defeitos"
+  ],
+  "rq3_atributos": [
+   "confiabilidade e correção"
+  ],
+  "rq4_praticas": [
+   "ciclos de melhoria com validadores pré e pós-sugestão (compilação especulativa, execução de testes JUnit)",
+   "correção automática por LLM guiada pelas falhas dos validadores",
+   "contexto de tarefa extraído por análise estática",
+   "rastreabilidade das contribuições do assistente com anotações @Generated e modelo de interações",
+   "métricas de aceitação, sobrevivência, preservação e cobertura das sugestões"
+  ],
+  "rq5_metodo": "Estudo de ablação no JavaBench (4 projetos, 43 classes, 151 métodos) com 5 LLMs, 2 estratégias de completar classes e 4 configurações (base, contexto, loops, completa), 5 execuções cada, com testes de Wilcoxon e A12; extensibilidade avaliada por complexidade de 21 tarefas e estudo com 14 usuários (SUS).",
+  "rq5_metricas": [
+   "taxa de completude",
+   "taxa de compilação",
+   "taxa de aprovação nos testes JUnit",
+   "melhoria percentual sobre a base",
+   "LOC e elementos de especificação das tarefas",
+   "SUS"
+  ],
+  "rq5_dados": "Benchmark JavaBench (4 projetos Java); 21 tarefas assistivas definidas; 14 participantes no estudo de usabilidade.",
+  "resultado_principal": "Combinar contexto e ciclos de melhoria elevou a taxa de aprovação nos testes em 147,34% (holística) e 136,55% (sequencial) sobre a base, chegando a 63,17% e 40,68% de aprovação média. GPT-4.1-mini teve o melhor resultado (67,81% na estratégia holística) e GPT-4.1-nano o pior. Definir tarefas exigiu de 4 a 8 LOC e a usabilidade teve SUS de 85,89.",
+  "rq_contribuicao": {
+   "RQ1": "Mostra que código Java completado por LLMs sem contexto nem validação frequentemente não compila ou falha nos testes.",
+   "RQ2": "Identifica por proxy defeitos no código gerado (falhas de compilação e de testes JUnit).",
+   "RQ3": "Liga esses defeitos à correção funcional e à confiança no código gerado, com a rastreabilidade como atributo complementar.",
+   "RQ4": "Propõe e avalia ciclos de validação com compilação e testes, correção por LLM, contexto automático e rastreabilidade das contribuições da IA no IDE.",
+   "RQ5": "Avaliado por estudo de ablação automatizado no JavaBench com cinco LLMs, medindo completude, compilação e aprovação em testes, além de usabilidade por SUS."
+  },
+  "codigos_livres": [
+   "AI-IDE aberta e rastreável",
+   "ciclos de validação e melhoria",
+   "correção por LLM guiada por testes",
+   "anotações de código gerado por IA",
+   "métricas de sobrevivência de sugestões",
+   "contexto de tarefa por análise estática"
+  ],
+  "tema_principal": "governança/processo",
+  "fora_do_escopo": false,
+  "obs": "Mede só correção funcional (compilação e testes JUnit); rastreabilidade por anotações @Generated. Incluído na arbitragem de 17/12/2026."
+ }
+]

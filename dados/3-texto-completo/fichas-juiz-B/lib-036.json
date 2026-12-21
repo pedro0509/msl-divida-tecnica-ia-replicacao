@@ -1,0 +1,10 @@
+{
+  "id": "lib-036",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "core developers engage slightly more in review discussions than peripheral developers, and both groups focus on evolvability issues. Third, agentic PRs are less likely to be modified, but when they are, both groups commonly perform refactoring.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico de 9.427 PRs agênticos analisando práticas de revisão (evolutibilidade), refatoração pós-submissão e verificação em CI por desenvolvedores core e periféricos."
+}

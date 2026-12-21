@@ -1,0 +1,10 @@
+{
+  "id": "lib-012",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Specifically, AI-generated code shows a significantly higher frequency of Long Parameter Lists and deeply Nested Logic, resulting in greater cyclomatic complexity and lower module cohesion.",
+  "secao_evidencia": "5.1 Conclusion Summary",
+  "motivo": "Estudo empírico comparando code smells, métricas CK e complexidade ciclomática entre código humano e gerado por IA (GPT-4/Copilot)."
+}

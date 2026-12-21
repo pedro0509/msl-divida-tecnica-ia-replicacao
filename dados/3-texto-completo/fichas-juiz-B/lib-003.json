@@ -1,0 +1,10 @@
+{
+  "id": "lib-003",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "In this study, we quantitatively and qualitatively analyze 525 SATD comments authored by AI agents using the AIDev dataset.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico primário que caracteriza dívida técnica auto-admitida (SATD) gerada por agentes de código de IA e sua resolução."
+}

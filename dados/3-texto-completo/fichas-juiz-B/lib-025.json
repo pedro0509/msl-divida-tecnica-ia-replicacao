@@ -1,0 +1,10 @@
+{
+  "id": "lib-025",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "COMPASS assesses three complementary dimensions: (1) correctness, the ability to solve tasks accurately; (2) performance efficiency, the runtime and resource behavior of generated solutions; and (3) maintainability, the structural clarity and stylistic quality of code.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Propõe e aplica o benchmark COMPASS para avaliar código gerado por LLMs em corretude, eficiência e manutenibilidade (CodeHealth e code smells)."
+}

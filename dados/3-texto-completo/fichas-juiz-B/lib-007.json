@@ -1,0 +1,10 @@
+{
+  "id": "lib-007",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "We found that higher code complexity significantly (p < .05) increases over-compliance, with reviewers more frequently accepting incorrect suggestions. In contrast, provenance labels had no statistically supported effect on review outcomes.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Experimento controlado sobre revisão de código assistida por IA avaliando como complexidade e proveniência (IA vs. humano) afetam aceitação de revisões defeituosas."
+}

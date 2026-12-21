@@ -1,0 +1,10 @@
+{
+  "id": "lib-031",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "In this study, we investigate the concept of “AI-friendly code” via LLM-based refactoring on a dataset of 5,000 Python files from competitive programming. We find a meaningful association between CodeHealth, a quality metric calibrated for human comprehension, and semantic preservation",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico sobre refatoração por LLMs e Claude Code, mostrando que código com maior CodeHealth (menos smells) reduz quebras e orienta governança de IA."
+}

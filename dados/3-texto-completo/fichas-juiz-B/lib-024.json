@@ -1,0 +1,10 @@
+{
+  "id": "lib-024",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "We then evaluate their code quality through four dimensions: functional correctness, reliability, maintainability, and complexity... Reliability and maintainability present additional concerns, with bugs occurring more frequently in hard-difficulty tasks and code smells being pervasive across generated outputs.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Avaliação empírica de 65.325 sugestões de 5 ferramentas de IA em 5 linguagens quanto a defeitos, code smells e complexidade ciclomática."
+}

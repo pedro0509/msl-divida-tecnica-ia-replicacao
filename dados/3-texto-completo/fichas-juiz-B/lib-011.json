@@ -1,0 +1,10 @@
+{
+  "id": "lib-011",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "among agentfirst repositories, where the contrast is identified, those without committed AI configuration show roughly twice the increase in cognitive complexity (+53% versus +27%) and 1.7× the increase in static-analysis warnings.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Propõe o modelo RAMP baseado em artefatos de configuração de IA e avalia sua associação com menor complexidade cognitiva e menos alertas estáticos."
+}

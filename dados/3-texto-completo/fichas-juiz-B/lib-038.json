@@ -1,0 +1,10 @@
+{
+  "id": "lib-038",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Most participants noted that they self-declare AI-generated code because of the need to track it for future code review and debugging due to concerns about code quality.",
+  "secao_evidencia": "4.2.2 RQ2.2: What Are the Reasons Developers Self-Declare (or Not) the AI-Generated Code in Their Projects?",
+  "motivo": "Estudo empírico sobre autodeclaração de código gerado por IA como prática de rastreabilidade, documentação e indicação de qualidade para revisão e manutenção."
+}

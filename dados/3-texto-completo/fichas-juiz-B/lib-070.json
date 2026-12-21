@@ -1,0 +1,10 @@
+{
+  "id": "lib-070",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Beyond correctness, code quality also encompasses user-oriented aspects such as readability, maintainability, and adherence to stylistic conventions. Therefore, we further conducted experiments to investigate how the user-friendliness of generated code varies under specifications with different characteristics.",
+  "secao_evidencia": "3.3.3 RQ3: How does the user-friendliness of LLM-generated code vary across different granularity levels?",
+  "motivo": "Estudo empírico sobre spec coding com LLMs avaliando manutenibilidade, legibilidade, redundância, solidez estrutural e prevenção de dívida técnica."
+}

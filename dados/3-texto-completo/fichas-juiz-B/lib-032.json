@@ -1,0 +1,10 @@
+{
+  "id": "lib-032",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Across all agents, code smells dominate, particularly at critical and major severities, while bugs are less frequent but often severe. Overall, our findings show that merge success does not reliably reflect post-merge code quality",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico de 1.210 PRs de correção de bugs por agentes de IA no AIDev usando SonarQube para medir DT, smells e bugs pós-merge."
+}

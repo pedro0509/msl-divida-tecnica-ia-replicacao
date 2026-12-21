@@ -1,0 +1,10 @@
+{
+  "id": "lib-009",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Our systematic evaluation of mainstream ACR tools and LLMs on SWR-Bench reveals that current systems underperform, and ACR tools are more adept at detecting functional errors. Subsequently, we propose and validate a simple multi-review aggregation strategy",
+  "secao_evidencia": "Abstract",
+  "motivo": "Avalia ferramentas de revisão automatizada de código (ACR) com LLMs em 1.000 PRs reais e propõe agregação multi-revisão para detecção de defeitos e melhorias."
+}

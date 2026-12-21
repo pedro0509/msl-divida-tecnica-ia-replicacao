@@ -1,0 +1,10 @@
+{
+  "id": "lib-027",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "We have found that, although SPRs cause a substantial increase in cyclomatic complexity and code quality issues, they are still accepted and merged. However, their impact on the number of security vulnerabilities remains limited.",
+  "secao_evidencia": "6 Conclusion",
+  "motivo": "Estudo empírico sobre 4.762 pull requests silenciosos gerados por agentes de IA, analisando impacto em complexidade ciclomática e alertas de qualidade (Pylint/Radon)."
+}

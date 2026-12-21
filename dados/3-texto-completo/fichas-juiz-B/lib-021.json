@@ -1,0 +1,10 @@
+{
+  "id": "lib-021",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Our findings show that GPT-4o generally produces behavior-preserving refactorings that reduce code smells and improve quality metrics, albeit at the cost of decreased readability.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico avaliando refatoração automatizada por GPT-4o em 100 classes Python quanto a preservação comportamental, code smells, complexidade e legibilidade."
+}

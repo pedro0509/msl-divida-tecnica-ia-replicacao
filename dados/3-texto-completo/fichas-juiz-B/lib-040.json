@@ -1,0 +1,10 @@
+{
+  "id": "lib-040",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "This paper introduces command coding, a structured methodology that applies traditional software engineering management principles, such as architecture, planning, iterative review, and automated quality gates, to the orchestration of AI coding agents.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Propõe e avalia a metodologia Command Coding (arquitetura, revisão multi-modelo, quality gates e testes) para prevenir dívida técnica com agentes de IA."
+}

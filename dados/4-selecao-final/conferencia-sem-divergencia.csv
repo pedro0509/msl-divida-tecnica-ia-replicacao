@@ -1,0 +1,10 @@
+﻿id,title,motivo_conferencia,juiz_A_decisao,conferido
+lib-009,SWR-Bench: Assessing LLM Performance in Real-World Code Review Comment Generation,conferência completa (fora da amostra),incluir/I,ok (sem divergência)
+lib-021,From Human to Machine Refactoring: Assessing GPT-4’s Impact on Python Class Quality and Readability,conferência completa (fora da amostra),incluir/I,ok (sem divergência)
+lib-025,COMPASS: A Psychometrics-Guided Multi-Dimensional Benchmark for Code Generation Evaluation,conferência completa (fora da amostra),incluir/I,ok (sem divergência)
+lib-035,Do AI-Generated Pull Requests Get Rejected More? (Yes but Why?),conferência completa (fora da amostra),incluir/I,ok (sem divergência)
+lib-044,Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects,conferência completa (fora da amostra),incluir/I,ok (sem divergência)
+lib-070,From Vibe to Spec: An Empirical Study to Demystify Specifications in Code Generation,conferência completa (fora da amostra),incluir/I,ok (sem divergência)
+lib-085,Assessing the Readability of ChatGPT Code Snippet Recommendations: A Comparative Study,conferência completa (fora da amostra),incluir/I,ok (sem divergência)
+lib-113,Automatically Inspecting Thousands of Static Bug Warnings with Large Language Model: How Far Are We?,amostra 1 em 5,incluir/I,ok (sem divergência)
+lib-142,Smelly-shot is all you need: an empirical study to compare in-context learning verses fine tuning for code smell detection,amostra 1 em 5,incluir/I,ok (sem divergência)

@@ -1,0 +1,10 @@
+{
+  "id": "lib-033",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Despite this, the majority of repositories lack guidelines for AI-coding agent usage. Notably, we observed a distinct interaction pattern: AI-co-authored PRs are merged significantly faster with minimal feedback... with approximately 80% merged without any explicit review.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico sobre governança (diretrizes de uso de agentes de IA) e práticas de revisão de código em PRs co-autorados por IA no dataset AIDev."
+}

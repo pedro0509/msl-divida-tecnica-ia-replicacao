@@ -1,0 +1,10 @@
+{
+  "id": "lib-035",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Our comparative analysis reveals similarity and differences in failure patterns: AIgenerated PRs are more likely to be rejected due to incomplete implementation issues and testing-inadequate issues, human PRs showed a highly similar composition of rejection categories.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico sobre razões de rejeição de PRs gerados por agentes de IA (testes inadequados, qualidade de código, documentação, implementação incompleta)."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lib-101",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "Our results show that agent-related collaboration complexity is more strongly associated with development output than human-only collaboration complexity, and is associated with fewer newly introduced defects.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Estudo empírico em 83 repositórios GitHub investigando a relação entre participação de agentes de IA, introdução de novos defeitos (bugs) e tempo de correção."
+}

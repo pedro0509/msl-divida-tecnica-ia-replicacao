@@ -1,0 +1,10 @@
+{
+  "id": "lib-029",
+  "decisao": "incluir",
+  "codigo": "I",
+  "criterio_A": "sim",
+  "criterio_B": "sim",
+  "evidencia": "In addition we capture size and modularity metrics using the DV8 tool. Our results show that incorporating architectural documentation substantially improves conformance and that adding an explicit implementation plan further enhances functional correctness and modularity.",
+  "secao_evidencia": "Abstract",
+  "motivo": "Propõe fluxo de geração de código por LLM guiado por documento arquitetural e plano de implementação, avaliando conformidade arquitetural e modularidade (DV8)."
+}
