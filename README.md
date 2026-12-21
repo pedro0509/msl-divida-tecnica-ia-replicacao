@@ -24,3 +24,7 @@ Os estudos usam ids `lib-NNN`, atribuídos na ordem da biblioteca, e são os mes
 
 - 300 registros; 117 excluídos por tipo; 121 na triagem por título e resumo; 62 para o texto completo; 3 sem texto; 50 incluídos.
 - Triagem: kappa 0,69 (rodada 1) e 0,65 (rodada 2). Texto completo: concordância de 86,4%, kappa 0,17, PABAK 0,73.
+
+## Licença
+
+Este pacote está sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Pode ser copiado, adaptado e redistribuído, desde que citada a fonte. O texto completo está em [`LICENSE`](LICENSE).
